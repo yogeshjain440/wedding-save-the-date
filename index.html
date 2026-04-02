@@ -1146,62 +1146,87 @@
       <div class="character him" id="him">
         <svg class="him-svg" width="52" height="140" viewBox="0 0 52 140" fill="none">
           <ellipse cx="26" cy="138" rx="16" ry="2" fill="rgba(0,0,0,.1)" />
-          <!-- Legs (slim jeans) -->
+          <!-- Legs (natural tapered jeans) -->
           <g class="walk-leg-l" style="transform-origin:19px 80px">
-            <rect x="15" y="80" width="10" height="40" rx="3.5" fill="#2c4a7c" />
-            <rect x="14" y="116" width="12" height="7" rx="3" fill="#1e1e2a" />
+            <path d="M15 80 Q14 82 14 90 L14.5 110 Q15 116 16 118 L24 118 Q24.5 116 25 110 L25 90 Q25 82 24 80 Z" fill="#2c4a7c" />
+            <!-- Knee hint -->
+            <path d="M16 98 Q19.5 100 23 98" stroke="rgba(30,40,80,.3)" stroke-width=".5" fill="none" />
+            <!-- Shoe -->
+            <path d="M13 117 Q13 122 14 123 L25 123 Q27 122 27 120 L26 117 Z" fill="#1e1e2a" />
+            <path d="M14 122 L25 122" stroke="rgba(255,255,255,.06)" stroke-width=".3" />
           </g>
           <g class="walk-leg-r" style="transform-origin:31px 80px">
-            <rect x="27" y="80" width="10" height="40" rx="3.5" fill="#2c4a7c" />
-            <rect x="26" y="116" width="12" height="7" rx="3" fill="#1e1e2a" />
+            <path d="M27 80 Q26 82 26 90 L26.5 110 Q27 116 28 118 L36 118 Q36.5 116 37 110 L37 90 Q37 82 36 80 Z" fill="#2c4a7c" />
+            <path d="M28 98 Q31.5 100 35 98" stroke="rgba(30,40,80,.3)" stroke-width=".5" fill="none" />
+            <path d="M25 117 Q25 122 26 123 L37 123 Q39 122 39 120 L38 117 Z" fill="#1e1e2a" />
+            <path d="M26 122 L37 122" stroke="rgba(255,255,255,.06)" stroke-width=".3" />
           </g>
           <!-- Belt -->
-          <rect x="13" y="76" width="26" height="5" rx="1" fill="#3a2a1a" />
-          <rect x="23" y="76" width="6" height="5" rx="1" fill="#c4a043" />
-          <!-- White shirt (fitted) -->
-          <path d="M15 40 Q13 43 12 48 L12 77 L40 77 L40 48 Q39 43 37 40 Z" fill="#f2f0ec" />
-          <path d="M15 40 Q13 43 12 48 L12 77 L40 77 L40 48 Q39 43 37 40 Z" stroke="#e0dcd5" stroke-width=".4"
-            fill="none" />
+          <path d="M13 76 Q13 75 14 75 L38 75 Q39 75 39 76 L39 80 Q39 81 38 81 L14 81 Q13 81 13 80 Z" fill="#3a2a1a" />
+          <rect x="23" y="75.5" width="6" height="5" rx="1" fill="#c4a043" />
+          <!-- White shirt (fitted, natural torso) -->
+          <path d="M15 40 Q13 43 12 48 Q11.5 55 12 65 L12 77 Q18 78 26 78 Q34 78 40 77 L40 65 Q40.5 55 40 48 Q39 43 37 40 Z" fill="#f2f0ec" />
+          <path d="M15 40 Q13 43 12 48 L12 77 L40 77 L40 48 Q39 43 37 40 Z" stroke="#e0dcd5" stroke-width=".4" fill="none" />
           <!-- Collar V -->
           <path d="M20 38 L26 44 L32 38" fill="none" stroke="#d8d4cc" stroke-width="1" />
           <circle cx="26" cy="50" r=".8" fill="#ccc" />
           <circle cx="26" cy="57" r=".8" fill="#ccc" />
           <circle cx="26" cy="64" r=".8" fill="#ccc" />
-          <!-- Arms -->
+          <!-- Arms (organic shape with natural taper) -->
           <g class="walk-arm-l" style="transform-origin:15px 42px">
-            <rect x="5" y="40" width="9" height="19" rx="4" fill="#f2f0ec" />
-            <rect x="6" y="57" width="7" height="14" rx="3" fill="var(--skin)" />
-            <rect x="7" y="69" width="5" height="4" rx="2" fill="var(--skin)" />
+            <!-- Upper arm (shirt sleeve) -->
+            <path d="M6 40 Q4 41 4 44 L5 56 Q5.5 58 7 58 L13 58 Q14.5 58 14 56 L14 44 Q14 41 12 40 Z" fill="#f2f0ec" />
+            <!-- Forearm (skin) -->
+            <path d="M5.5 57 Q5 58 5.5 62 L6 70 Q6.5 72 8 72 L11 72 Q12.5 72 12.5 70 L12 62 Q12.5 58 12 57 Z" fill="var(--skin)" />
+            <path d="M6 64 Q9 65 12 64" stroke="var(--skin-sh)" stroke-width=".3" fill="none" opacity=".4" />
+            <!-- Hand with fingers -->
+            <path d="M6 71 Q5.5 73 6 75 Q7 76 8.5 76 L10.5 76 Q12 76 12.5 75 Q13 73 12.5 71 Z" fill="var(--skin)" />
+            <path d="M7 75 L7 77.5" stroke="var(--skin-sh)" stroke-width=".5" stroke-linecap="round" />
+            <path d="M8.5 75.5 L8.5 78" stroke="var(--skin-sh)" stroke-width=".5" stroke-linecap="round" />
+            <path d="M10 75.5 L10 77.5" stroke="var(--skin-sh)" stroke-width=".5" stroke-linecap="round" />
+            <path d="M11.5 75 L11.5 77" stroke="var(--skin-sh)" stroke-width=".5" stroke-linecap="round" />
           </g>
           <g class="walk-arm-r" style="transform-origin:37px 42px">
-            <rect x="37" y="40" width="9" height="19" rx="4" fill="#f2f0ec" />
-            <rect x="38" y="57" width="7" height="14" rx="3" fill="var(--skin)" />
-            <rect x="39" y="69" width="5" height="4" rx="2" fill="var(--skin)" />
+            <path d="M38 40 Q36 41 36 44 L37 56 Q37.5 58 39 58 L45 58 Q46.5 58 46 56 L46 44 Q46 41 44 40 Z" fill="#f2f0ec" />
+            <path d="M37.5 57 Q37 58 37.5 62 L38 70 Q38.5 72 40 72 L43 72 Q44.5 72 44.5 70 L44 62 Q44.5 58 44 57 Z" fill="var(--skin)" />
+            <path d="M38 64 Q41 65 44 64" stroke="var(--skin-sh)" stroke-width=".3" fill="none" opacity=".4" />
+            <path d="M38 71 Q37.5 73 38 75 Q39 76 40.5 76 L42.5 76 Q44 76 44.5 75 Q45 73 44.5 71 Z" fill="var(--skin)" />
+            <path d="M39 75 L39 77.5" stroke="var(--skin-sh)" stroke-width=".5" stroke-linecap="round" />
+            <path d="M40.5 75.5 L40.5 78" stroke="var(--skin-sh)" stroke-width=".5" stroke-linecap="round" />
+            <path d="M42 75.5 L42 77.5" stroke="var(--skin-sh)" stroke-width=".5" stroke-linecap="round" />
+            <path d="M43.5 75 L43.5 77" stroke="var(--skin-sh)" stroke-width=".5" stroke-linecap="round" />
           </g>
           <!-- Neck -->
-          <rect x="22" y="30" width="8" height="11" rx="3" fill="var(--skin)" />
+          <path d="M22 30 Q22 32 22.5 38 L29.5 38 Q30 32 30 30 Z" fill="var(--skin)" />
+          <path d="M24 34 Q26 35 28 34" stroke="var(--skin-sh)" stroke-width=".3" fill="none" opacity=".25" />
           <!-- Head -->
           <ellipse cx="26" cy="19" rx="13" ry="14.5" fill="var(--skin)" />
-          <!-- HANDSOME HAIR: Side-swept quiff with volume -->
-          <!-- Base hair shape -->
-          <path d="M13 16 Q13 2 26 2 Q39 2 39 16 Q39 10 35 7 Q28 3 19 7 Q13 10 13 16Z" fill="var(--hair)" />
-          <!-- Quiff volume on top-right (swept) -->
-          <path d="M20 5 Q24 -1 34 2 Q39 4 39 10 Q38 6 33 4 Q26 1 20 5Z" fill="var(--hair)" />
-          <!-- Side taper left -->
-          <path d="M13 16 L12 20 Q13 17 15 15Z" fill="var(--hair)" />
-          <!-- Side taper right -->
-          <path d="M39 16 L40 20 Q39 17 37 15Z" fill="var(--hair)" />
-          <!-- Hair texture lines -->
-          <path d="M22 4 Q27 1 33 3" stroke="rgba(50,25,0,.25)" stroke-width=".4" fill="none" />
-          <path d="M19 6 Q24 3 30 4" stroke="rgba(50,25,0,.2)" stroke-width=".3" fill="none" />
-          <!-- Clean side fade -->
-          <path d="M14 14 Q13 17 13 20" stroke="rgba(50,25,0,.15)" stroke-width=".6" fill="none" />
-          <path d="M38 14 Q39 17 39 20" stroke="rgba(50,25,0,.15)" stroke-width=".6" fill="none" />
+          <!-- MODERN TEXTURED HAIR: Natural layered with volume -->
+          <!-- Base hair mass -->
+          <path d="M13 15 Q12 3 26 1 Q40 3 39 15 Q39 9 35 6 Q29 2 19 6 Q14 9 13 15Z" fill="#1c0a00" />
+          <!-- Top volume with textured layers -->
+          <path d="M17 4 Q22 -2 32 0 Q38 2 39 8 Q37 4 31 2 Q24 0 17 4Z" fill="#1c0a00" />
+          <!-- Natural side-swept fringe -->
+          <path d="M18 6 Q22 2 30 2 Q36 3 38 7 Q35 4 29 3 Q22 3 18 6Z" fill="#271200" />
+          <!-- Textured strands on top -->
+          <path d="M20 3 Q25 0 33 2" stroke="#271200" stroke-width=".8" fill="none" />
+          <path d="M21 5 Q26 2 32 3" stroke="#1c0a00" stroke-width=".5" fill="none" />
+          <path d="M19 4 Q23 1 28 2" stroke="#341800" stroke-width=".4" fill="none" />
+          <!-- Clean tapered sides -->
+          <path d="M13 15 Q12.5 18 13 21" fill="#1c0a00" />
+          <path d="M13 14 L12 17 Q12.5 15 14 13Z" fill="#1c0a00" />
+          <path d="M39 14 L40 17 Q39.5 15 38 13Z" fill="#1c0a00" />
+          <path d="M39 15 Q39.5 18 39 21" fill="#1c0a00" />
+          <!-- Fade texture on sides -->
+          <path d="M13 16 Q13.5 18 13 20" stroke="rgba(60,30,5,.2)" stroke-width=".8" fill="none" />
+          <path d="M39 16 Q38.5 18 39 20" stroke="rgba(60,30,5,.2)" stroke-width=".8" fill="none" />
+          <path d="M14 17 Q14 19 14 21" stroke="rgba(60,30,5,.12)" stroke-width=".5" fill="none" />
+          <path d="M38 17 Q38 19 38 21" stroke="rgba(60,30,5,.12)" stroke-width=".5" fill="none" />
+          <!-- Subtle highlight on top -->
+          <path d="M22 2 Q27 0 32 2" stroke="rgba(100,60,20,.15)" stroke-width=".6" fill="none" />
           <!-- Eyebrows (defined, masculine) -->
-          <path d="M19 13.5 Q21 11.5 24 13" stroke="var(--hair)" stroke-width="1.3" fill="none"
-            stroke-linecap="round" />
-          <path d="M28 13 Q31 11.5 33 13.5" stroke="var(--hair)" stroke-width="1.3" fill="none"
-            stroke-linecap="round" />
+          <path d="M19 13.5 Q21 11.5 24 13" stroke="var(--hair)" stroke-width="1.3" fill="none" stroke-linecap="round" />
+          <path d="M28 13 Q31 11.5 33 13.5" stroke="var(--hair)" stroke-width="1.3" fill="none" stroke-linecap="round" />
           <!-- Eyes (confident smiling crescents) -->
           <path d="M20 17 Q22 14.8 24 17" stroke="var(--hair)" stroke-width="1.6" fill="none" stroke-linecap="round" />
           <path d="M28 17 Q30 14.8 32 17" stroke="var(--hair)" stroke-width="1.6" fill="none" stroke-linecap="round" />
@@ -1232,22 +1257,51 @@
           <!-- Dress shimmer -->
           <path d="M20 70 Q22 92 16 122" stroke="rgba(255,255,255,.1)" stroke-width="1" fill="none" />
           <path d="M38 70 Q36 92 42 122" stroke="rgba(255,255,255,.1)" stroke-width="1" fill="none" />
-          <!-- Shoes -->
-          <ellipse cx="20" cy="130" rx="5.5" ry="2.5" fill="rgba(255,255,255,.55)" />
-          <ellipse cx="38" cy="130" rx="5.5" ry="2.5" fill="rgba(255,255,255,.55)" />
+          <!-- Legs peeping under dress -->
+          <g class="walk-leg-l" style="transform-origin:22px 120px">
+            <path d="M19 120 Q18.5 124 19 128 L24 128 Q24.5 124 24 120 Z" fill="var(--skin)" />
+            <!-- Ankle taper -->
+            <path d="M19.5 126 Q21.5 127 23.5 126" stroke="var(--skin-sh)" stroke-width=".3" fill="none" opacity=".3" />
+            <!-- Shoe/heel -->
+            <path d="M17 127 Q17 130 18 131 L25 131 Q26 130 25.5 128 L24 127 Z" fill="rgba(255,255,255,.55)" />
+            <path d="M18.5 130 L24.5 130" stroke="rgba(200,200,210,.2)" stroke-width=".3" />
+          </g>
+          <g class="walk-leg-r" style="transform-origin:36px 120px">
+            <path d="M33 120 Q32.5 124 33 128 L38 128 Q38.5 124 38 120 Z" fill="var(--skin)" />
+            <path d="M33.5 126 Q35.5 127 37.5 126" stroke="var(--skin-sh)" stroke-width=".3" fill="none" opacity=".3" />
+            <path d="M31 127 Q31 130 32 131 L39 131 Q40 130 39.5 128 L38 127 Z" fill="rgba(255,255,255,.55)" />
+            <path d="M32.5 130 L38.5 130" stroke="rgba(200,200,210,.2)" stroke-width=".3" />
+          </g>
           <!-- Dress top -->
           <path d="M20 38 Q18 41 17 46 L17 67 L41 67 L41 46 Q40 41 38 38 Z" fill="rgba(255,255,255,.9)"
             stroke="rgba(230,230,235,.25)" stroke-width=".4" />
           <!-- Neckline sweetheart -->
           <path d="M22 38 Q25 43 29 41 Q33 43 36 38" fill="none" stroke="rgba(210,210,215,.25)" stroke-width=".8" />
-          <!-- Arms -->
+          <!-- Arms (organic, feminine, natural taper) -->
           <g class="walk-arm-l" style="transform-origin:17px 40px">
-            <rect x="9" y="38" width="8" height="22" rx="3.5" fill="var(--skin)" />
-            <rect x="10" y="58" width="6" height="4" rx="2" fill="var(--skin)" />
+            <!-- Upper arm -->
+            <path d="M9 38 Q7 39 7.5 43 L8 54 Q8 57 9.5 58 L15 58 Q16.5 57 16 54 L16 43 Q16 39 14 38 Z" fill="var(--skin)" />
+            <!-- Wrist -->
+            <path d="M8.5 57 Q8 59 8.5 61 L9 63 Q9.5 64 10.5 64 L13.5 64 Q14.5 64 14.5 63 L14.5 61 Q15 59 14.5 57 Z" fill="var(--skin)" />
+            <!-- Hand -->
+            <path d="M9 63 Q8.5 65 9 67 Q9.5 68 10.5 68 L13 68 Q14 68 14.5 67 Q15 65 14.5 63 Z" fill="var(--skin)" />
+            <!-- Fingers -->
+            <path d="M9.5 67.5 Q9 69 9.5 70" stroke="var(--skin)" stroke-width="1.2" stroke-linecap="round" />
+            <path d="M10.8 67.8 Q10.5 70 11 71" stroke="var(--skin)" stroke-width="1.2" stroke-linecap="round" />
+            <path d="M12.2 67.8 Q12 70 12.5 70.5" stroke="var(--skin)" stroke-width="1.2" stroke-linecap="round" />
+            <path d="M13.5 67.5 Q13.5 69 14 69.5" stroke="var(--skin)" stroke-width="1.2" stroke-linecap="round" />
+            <!-- Elbow crease -->
+            <path d="M9 53 Q12 54.5 15 53" stroke="var(--skin-sh)" stroke-width=".3" fill="none" opacity=".3" />
           </g>
           <g class="walk-arm-r" style="transform-origin:41px 40px">
-            <rect x="40" y="38" width="8" height="22" rx="3.5" fill="var(--skin)" />
-            <rect x="41" y="58" width="6" height="4" rx="2" fill="var(--skin)" />
+            <path d="M42 38 Q40 39 40.5 43 L41 54 Q41 57 42.5 58 L48 58 Q49.5 57 49 54 L49 43 Q49 39 47 38 Z" fill="var(--skin)" />
+            <path d="M41.5 57 Q41 59 41.5 61 L42 63 Q42.5 64 43.5 64 L46.5 64 Q47.5 64 47.5 63 L47.5 61 Q48 59 47.5 57 Z" fill="var(--skin)" />
+            <path d="M42 63 Q41.5 65 42 67 Q42.5 68 43.5 68 L46 68 Q47 68 47.5 67 Q48 65 47.5 63 Z" fill="var(--skin)" />
+            <path d="M42.5 67.5 Q42 69 42.5 70" stroke="var(--skin)" stroke-width="1.2" stroke-linecap="round" />
+            <path d="M43.8 67.8 Q43.5 70 44 71" stroke="var(--skin)" stroke-width="1.2" stroke-linecap="round" />
+            <path d="M45.2 67.8 Q45 70 45.5 70.5" stroke="var(--skin)" stroke-width="1.2" stroke-linecap="round" />
+            <path d="M46.5 67.5 Q46.5 69 47 69.5" stroke="var(--skin)" stroke-width="1.2" stroke-linecap="round" />
+            <path d="M42 53 Q45 54.5 48 53" stroke="var(--skin-sh)" stroke-width=".3" fill="none" opacity=".3" />
           </g>
           <!-- Bouquet -->
           <g class="bouquet-group" id="bouquetGroup" transform="translate(18,56)">
@@ -1261,34 +1315,67 @@
             <path d="M12 11 Q15 7 13 4" stroke="#4a8a4a" stroke-width=".7" fill="none" />
           </g>
           <!-- Neck -->
-          <rect x="25" y="30" width="8" height="9" rx="3" fill="var(--skin)" />
-          <!-- BEAUTIFUL OPEN FLOWING HAIR (long, wavy, past shoulders) -->
-          <!-- Hair behind head - left cascade -->
+          <path d="M25 30 Q25 32 25.5 37 L32.5 37 Q33 32 33 30 Z" fill="var(--skin)" />
+          <path d="M27 33 Q29 34 31 33" stroke="var(--skin-sh)" stroke-width=".25" fill="none" opacity=".2" />
+
+          <!-- === VOLUMINOUS WAVY HAIR (matching reference: long layered waves, side-swept, rich brown with highlights) === -->
+          <!-- Hair behind head - left cascade (voluminous bouncy waves) -->
           <g class="hair-flow-l" style="transform-origin:14px 15px">
-            <path d="M14 14 Q10 24 7 38 Q5 50 4 60 Q3 68 6 65 Q7 55 9 42 Q11 30 14 20Z" fill="var(--hair)" />
-            <path d="M13 18 Q9 30 6 46 Q4 56 3 64 Q2 70 5 67 Q6 58 8 46 Q10 34 13 24Z" fill="#2a1200" opacity=".45" />
-            <!-- Wave texture -->
-            <path d="M10 30 Q8 35 9 40 Q7 45 8 50" stroke="rgba(50,25,0,.15)" stroke-width=".6" fill="none" />
+            <!-- Main left cascade -->
+            <path d="M15 13 Q10 20 7 30 Q4 42 3 52 Q2 60 1 68 Q0 74 3 72 Q5 68 6 58 Q8 44 10 34 Q12 24 15 18Z" fill="#2a1400" />
+            <!-- Outer wave layer -->
+            <path d="M14 16 Q8 26 5 40 Q3 50 2 58 Q1 66 -1 72 Q-2 78 1 76 Q3 72 4 62 Q5 50 8 38 Q10 28 14 20Z" fill="#1c0a00" />
+            <!-- Wave curl 1 -->
+            <path d="M6 36 Q3 42 4 48 Q2 52 3 56" stroke="rgba(80,40,10,.2)" stroke-width="1" fill="none" />
+            <!-- Wave curl 2 -->
+            <path d="M8 28 Q5 34 6 40 Q4 46 5 52" stroke="rgba(60,30,5,.15)" stroke-width=".8" fill="none" />
+            <!-- Highlight streaks (warm brown tones like in photo) -->
+            <path d="M12 20 Q8 32 6 44 Q4 54 3 62" stroke="rgba(140,80,35,.2)" stroke-width="1.2" fill="none" />
+            <path d="M10 24 Q7 36 5 48 Q3 56 2 64" stroke="rgba(120,65,25,.15)" stroke-width=".8" fill="none" />
+            <!-- Volume bounce curls at bottom -->
+            <path d="M1 68 Q-1 72 0 76 Q2 74 3 70" fill="#2a1400" />
+            <path d="M3 64 Q1 68 2 72 Q4 70 4 66" fill="#1c0a00" />
           </g>
-          <!-- Hair behind head - right cascade -->
+          <!-- Hair behind head - right cascade (voluminous bouncy waves) -->
           <g class="hair-flow-r" style="transform-origin:44px 15px">
-            <path d="M44 14 Q48 24 51 38 Q53 50 54 60 Q55 68 52 65 Q51 55 49 42 Q47 30 44 20Z" fill="var(--hair)" />
-            <path d="M45 18 Q49 30 52 46 Q54 56 55 64 Q56 70 53 67 Q52 58 50 46 Q48 34 45 24Z" fill="#2a1200"
-              opacity=".45" />
-            <path d="M48 30 Q50 35 49 40 Q51 45 50 50" stroke="rgba(50,25,0,.15)" stroke-width=".6" fill="none" />
+            <path d="M43 13 Q48 20 51 30 Q54 42 55 52 Q56 60 57 68 Q58 74 55 72 Q53 68 52 58 Q50 44 48 34 Q46 24 43 18Z" fill="#2a1400" />
+            <path d="M44 16 Q50 26 53 40 Q55 50 56 58 Q57 66 59 72 Q60 78 57 76 Q55 72 54 62 Q53 50 50 38 Q48 28 44 20Z" fill="#1c0a00" />
+            <!-- Wave curls -->
+            <path d="M52 36 Q55 42 54 48 Q56 52 55 56" stroke="rgba(80,40,10,.2)" stroke-width="1" fill="none" />
+            <path d="M50 28 Q53 34 52 40 Q54 46 53 52" stroke="rgba(60,30,5,.15)" stroke-width=".8" fill="none" />
+            <!-- Highlight streaks -->
+            <path d="M46 20 Q50 32 52 44 Q54 54 55 62" stroke="rgba(140,80,35,.2)" stroke-width="1.2" fill="none" />
+            <path d="M48 24 Q51 36 53 48 Q55 56 56 64" stroke="rgba(120,65,25,.15)" stroke-width=".8" fill="none" />
+            <!-- Volume bounce curls at bottom -->
+            <path d="M57 68 Q59 72 58 76 Q56 74 55 70" fill="#2a1400" />
+            <path d="M55 64 Q57 68 56 72 Q54 70 54 66" fill="#1c0a00" />
           </g>
           <!-- Head -->
           <ellipse cx="29" cy="18" rx="14" ry="15" fill="var(--skin)" />
-          <!-- Hair top (voluminous, center parted) -->
-          <path d="M15 16 Q14 1 29 1 Q44 1 43 16 Q43 9 37 6 Q29 3 21 6 Q15 9 15 16Z" fill="var(--hair)" />
-          <!-- Side hair framing face -->
-          <path d="M15 16 L13 26 Q14 21 16 18Z" fill="var(--hair)" />
-          <path d="M43 16 L45 26 Q44 21 42 18Z" fill="var(--hair)" />
-          <!-- Center part line -->
-          <path d="M29 2 L29 8" stroke="rgba(80,40,10,.2)" stroke-width=".4" />
-          <!-- Hair wisps near face -->
-          <path d="M16 16 Q14 20 13 24" stroke="var(--hair)" stroke-width="1.2" fill="none" opacity=".6" />
-          <path d="M42 16 Q44 20 45 24" stroke="var(--hair)" stroke-width="1.2" fill="none" opacity=".6" />
+          <!-- Hair top (voluminous, side-swept with bouncy volume as in reference) -->
+          <!-- Main hair mass -->
+          <path d="M14 15 Q13 0 29 -1 Q45 0 44 15 Q44 8 38 4 Q29 0 20 4 Q14 8 14 15Z" fill="#1c0a00" />
+          <!-- Extra volume on top (big bouncy volume like reference photo) -->
+          <path d="M16 6 Q20 -3 29 -2 Q38 -3 42 6 Q40 1 34 -1 Q24 -1 18 1 Q16 3 16 6Z" fill="#2a1400" />
+          <!-- Side-swept volume layer (left side slightly more voluminous) -->
+          <path d="M14 10 Q12 4 18 1 Q24 -1 30 0 Q25 1 20 3 Q15 6 14 10Z" fill="#271200" />
+          <!-- Side-swept right -->
+          <path d="M44 10 Q46 4 40 1 Q34 -1 28 0 Q33 1 38 3 Q43 6 44 10Z" fill="#271200" />
+          <!-- Face-framing curtain bangs (like reference) -->
+          <path d="M15 15 Q13 18 11 24 Q10 28 11 26 Q12 22 14 18 Q15 16 16 15Z" fill="#1c0a00" />
+          <path d="M43 15 Q45 18 47 24 Q48 28 47 26 Q46 22 44 18 Q43 16 42 15Z" fill="#1c0a00" />
+          <!-- Softer inner face-frame strands -->
+          <path d="M16 14 Q14.5 18 13 22" stroke="#2a1400" stroke-width="1.8" fill="none" />
+          <path d="M42 14 Q43.5 18 45 22" stroke="#2a1400" stroke-width="1.8" fill="none" />
+          <!-- Part line (slightly off-center like reference) -->
+          <path d="M27 -1 Q28 2 28 6" stroke="rgba(80,40,10,.2)" stroke-width=".4" />
+          <!-- Hair texture strands on top -->
+          <path d="M18 2 Q24 -1 32 0" stroke="rgba(80,40,10,.2)" stroke-width=".5" fill="none" />
+          <path d="M20 3 Q26 1 34 2" stroke="rgba(60,30,5,.15)" stroke-width=".4" fill="none" />
+          <path d="M16 5 Q22 2 30 2" stroke="rgba(100,55,15,.12)" stroke-width=".4" fill="none" />
+          <!-- Warm brown highlight streaks on top -->
+          <path d="M19 3 Q24 0 31 1" stroke="rgba(140,80,35,.18)" stroke-width=".7" fill="none" />
+          <path d="M22 1 Q27 -1 33 0" stroke="rgba(160,90,40,.12)" stroke-width=".5" fill="none" />
           <!-- Eyebrows (elegant thin arch) -->
           <path d="M21 11.5 Q23 9 26 11" stroke="var(--hair)" stroke-width=".9" fill="none" stroke-linecap="round" />
           <path d="M32 11 Q35 9 37 11.5" stroke="var(--hair)" stroke-width=".9" fill="none" stroke-linecap="round" />
