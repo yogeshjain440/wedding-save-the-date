@@ -439,93 +439,112 @@
     .character {
       position: absolute;
       bottom: 0;
-      transition: none
+      transition: none;
+      transform: scale(.7);
+      transform-origin: bottom center
     }
 
     .him {
-      left: -15%;
+      left: 6%;
       opacity: 0;
-      animation: enterHim 2.2s ease-out 3s forwards
+      animation: enterHim 1.2s ease-out 1.5s forwards
     }
 
     @keyframes enterHim {
       0% {
-        left: -15%;
         opacity: 0
       }
 
-      40% {
-        opacity: .6
-      }
-
       100% {
-        left: 10%;
         opacity: 1
       }
     }
 
     .her {
-      right: 10%;
+      right: 6%;
       opacity: 0;
-      animation: enterHer 1.8s ease-out 1.5s forwards
+      animation: enterHer 1.2s ease-out 1.5s forwards
     }
 
     @keyframes enterHer {
       0% {
-        opacity: 0;
-        transform: translateY(8px)
-      }
-
-      60% {
-        opacity: .7
+        opacity: 0
       }
 
       100% {
-        opacity: 1;
-        transform: translateY(0)
+        opacity: 1
       }
+    }
+
+    /* Walk-to-center transition */
+    .him.walk-to-center {
+      animation: none !important;
+      opacity: 1;
+      transition: left 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) !important;
+      left: calc(50% - 55px) !important;
+    }
+    .her.walk-to-center {
+      animation: none !important;
+      opacity: 1;
+      transition: right 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) !important;
+      right: calc(50% - 55px) !important;
+    }
+
+    /* Floral ground path */
+    .floral-ground-path {
+      position: absolute;
+      bottom: 25%;
+      left: 0;
+      width: 100%;
+      height: 30px;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      animation: floralPathReveal 1.5s ease-out 2s forwards;
+    }
+    @keyframes floralPathReveal {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
     }
 
     .him.walking {
       animation: none !important;
-      transition: left 3.2s cubic-bezier(.22, .61, .36, 1)
     }
 
     .her.running {
       animation: none !important;
-      transition: right 2.8s cubic-bezier(.22, .61, .36, 1)
     }
 
     .him.walking .him-svg .walk-leg-l {
-      animation: wL .36s ease-in-out infinite alternate
+      animation: wL .48s ease-in-out infinite alternate
     }
 
     .him.walking .him-svg .walk-leg-r {
-      animation: wR .36s ease-in-out infinite alternate
+      animation: wR .48s ease-in-out infinite alternate
     }
 
     .him.walking .him-svg .walk-arm-l {
-      animation: aL .36s ease-in-out infinite alternate
+      animation: aL .48s ease-in-out infinite alternate
     }
 
     .him.walking .him-svg .walk-arm-r {
-      animation: aR .36s ease-in-out infinite alternate
+      animation: aR .48s ease-in-out infinite alternate
     }
 
     .her.running .her-svg .walk-leg-l {
-      animation: wL .26s ease-in-out infinite alternate
+      animation: wL .38s ease-in-out infinite alternate
     }
 
     .her.running .her-svg .walk-leg-r {
-      animation: wR .26s ease-in-out infinite alternate
+      animation: wR .38s ease-in-out infinite alternate
     }
 
     .her.running .her-svg .walk-arm-l {
-      animation: aL .3s ease-in-out infinite alternate
+      animation: aL .42s ease-in-out infinite alternate
     }
 
     .her.running .her-svg .walk-arm-r {
-      animation: aR .3s ease-in-out infinite alternate
+      animation: aR .42s ease-in-out infinite alternate
     }
 
     .her.running .her-svg .hair-flow-l {
@@ -538,41 +557,41 @@
 
     @keyframes wL {
       0% {
-        transform: rotate(-16deg)
+        transform: rotate(-12deg)
       }
 
       100% {
-        transform: rotate(16deg)
+        transform: rotate(12deg)
       }
     }
 
     @keyframes wR {
       0% {
-        transform: rotate(16deg)
+        transform: rotate(12deg)
       }
 
       100% {
-        transform: rotate(-16deg)
+        transform: rotate(-12deg)
       }
     }
 
     @keyframes aL {
       0% {
-        transform: rotate(10deg)
+        transform: rotate(7deg)
       }
 
       100% {
-        transform: rotate(-10deg)
+        transform: rotate(-7deg)
       }
     }
 
     @keyframes aR {
       0% {
-        transform: rotate(-8deg)
+        transform: rotate(-6deg)
       }
 
       100% {
-        transform: rotate(12deg)
+        transform: rotate(8deg)
       }
     }
 
@@ -647,13 +666,13 @@
     /* Tap Prompt */
     .tap-prompt {
       position: absolute;
-      bottom: 8%;
+      top: 50%;
       left: 50%;
-      transform: translateX(-50%);
+      transform: translate(-50%, -50%);
       text-align: center;
       z-index: 10;
       pointer-events: none;
-      animation: fadeInUp 1.5s ease-out 5.5s both
+      animation: fadeInUp 1.5s ease-out 3s both
     }
 
     .tap-prompt .tap-text {
@@ -700,12 +719,12 @@
     @keyframes fadeInUp {
       0% {
         opacity: 0;
-        transform: translateX(-50%) translateY(20px)
+        transform: translate(-50%, -50%) translateY(20px)
       }
 
       100% {
         opacity: 1;
-        transform: translateX(-50%) translateY(0)
+        transform: translate(-50%, -50%) translateY(0)
       }
     }
 
@@ -716,8 +735,50 @@
     @keyframes fadeOut {
       to {
         opacity: 0;
-        transform: translateX(-50%) translateY(10px)
+        transform: translate(-50%, -50%) translateY(10px)
       }
+    }
+
+    /* Ambient bokeh lights */
+    .bokeh {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(1px);
+      animation: bokehFloat var(--dur, 6s) ease-in-out infinite alternate
+    }
+
+    @keyframes bokehFloat {
+      0% { opacity: var(--o1, .15); transform: translateY(0) scale(1) }
+      100% { opacity: var(--o2, .3); transform: translateY(var(--dy, -8px)) scale(1.15) }
+    }
+
+    /* Warm ambient glow overlay */
+    .ambient-glow {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: ambientPulse var(--dur, 5s) ease-in-out infinite alternate
+    }
+
+    @keyframes ambientPulse {
+      0% { opacity: .03; transform: scale(1) }
+      100% { opacity: .08; transform: scale(1.1) }
+    }
+
+    /* Floral vine decor */
+    .floral-vine {
+      position: absolute;
+      pointer-events: none;
+      z-index: 2;
+      opacity: .6;
+      animation: vineGlow 4s ease-in-out infinite alternate
+    }
+    .floral-vine.left { left: 0; top: 15%; }
+    .floral-vine.right { right: 0; top: 15%; transform: scaleX(-1); }
+    @keyframes vineGlow {
+      0% { opacity: .5; filter: brightness(1) }
+      100% { opacity: .7; filter: brightness(1.15) drop-shadow(0 0 4px rgba(212,168,67,.15)) }
     }
 
     /* Title */
@@ -1094,8 +1155,42 @@
     <!-- Sky watermarks -->
     <div class="watermarks" id="watermarks"></div>
 
+    <!-- Floral vine decor - left -->
+    <svg class="floral-vine left" width="45" height="320" viewBox="0 0 45 320" fill="none">
+      <path d="M22 0 Q18 20 20 40 Q24 60 18 80 Q14 100 20 120 Q26 140 18 160 Q14 180 20 200 Q24 220 18 240 Q14 260 22 280 Q28 300 22 320" stroke="rgba(212,168,67,.15)" stroke-width="1" fill="none"/>
+      <circle cx="18" cy="40" r="4" fill="rgba(242,194,198,.2)"/>
+      <circle cx="24" cy="80" r="3" fill="rgba(212,160,167,.18)"/>
+      <circle cx="16" cy="120" r="5" fill="rgba(242,194,198,.15)"/>
+      <circle cx="22" cy="160" r="3.5" fill="rgba(212,160,167,.2)"/>
+      <circle cx="18" cy="200" r="4" fill="rgba(240,214,138,.15)"/>
+      <circle cx="24" cy="240" r="3" fill="rgba(242,194,198,.18)"/>
+      <circle cx="20" cy="280" r="4.5" fill="rgba(212,160,167,.15)"/>
+      <path d="M18 38 Q12 36 10 40 Q12 44 18 42" stroke="rgba(100,140,100,.12)" stroke-width=".5" fill="none"/>
+      <path d="M24 78 Q30 76 32 80 Q30 84 24 82" stroke="rgba(100,140,100,.12)" stroke-width=".5" fill="none"/>
+      <path d="M16 118 Q10 116 8 120 Q10 124 16 122" stroke="rgba(100,140,100,.1)" stroke-width=".5" fill="none"/>
+      <path d="M22 158 Q28 156 30 160 Q28 164 22 162" stroke="rgba(100,140,100,.12)" stroke-width=".5" fill="none"/>
+      <path d="M18 198 Q12 196 10 200 Q12 204 18 202" stroke="rgba(100,140,100,.1)" stroke-width=".5" fill="none"/>
+      <path d="M24 238 Q30 236 32 240 Q30 244 24 242" stroke="rgba(100,140,100,.12)" stroke-width=".5" fill="none"/>
+    </svg>
+    <!-- Floral vine decor - right -->
+    <svg class="floral-vine right" width="45" height="320" viewBox="0 0 45 320" fill="none">
+      <path d="M22 0 Q18 20 20 40 Q24 60 18 80 Q14 100 20 120 Q26 140 18 160 Q14 180 20 200 Q24 220 18 240 Q14 260 22 280 Q28 300 22 320" stroke="rgba(212,168,67,.15)" stroke-width="1" fill="none"/>
+      <circle cx="18" cy="40" r="4" fill="rgba(242,194,198,.2)"/>
+      <circle cx="24" cy="80" r="3" fill="rgba(212,160,167,.18)"/>
+      <circle cx="16" cy="120" r="5" fill="rgba(242,194,198,.15)"/>
+      <circle cx="22" cy="160" r="3.5" fill="rgba(212,160,167,.2)"/>
+      <circle cx="18" cy="200" r="4" fill="rgba(240,214,138,.15)"/>
+      <circle cx="24" cy="240" r="3" fill="rgba(242,194,198,.18)"/>
+      <circle cx="20" cy="280" r="4.5" fill="rgba(212,160,167,.15)"/>
+      <path d="M18 38 Q12 36 10 40 Q12 44 18 42" stroke="rgba(100,140,100,.12)" stroke-width=".5" fill="none"/>
+      <path d="M24 78 Q30 76 32 80 Q30 84 24 82" stroke="rgba(100,140,100,.12)" stroke-width=".5" fill="none"/>
+      <path d="M16 118 Q10 116 8 120 Q10 124 16 122" stroke="rgba(100,140,100,.1)" stroke-width=".5" fill="none"/>
+      <path d="M22 158 Q28 156 30 160 Q28 164 22 162" stroke="rgba(100,140,100,.12)" stroke-width=".5" fill="none"/>
+      <path d="M18 198 Q12 196 10 200 Q12 204 18 202" stroke="rgba(100,140,100,.1)" stroke-width=".5" fill="none"/>
+      <path d="M24 238 Q30 236 32 240 Q30 244 24 242" stroke="rgba(100,140,100,.12)" stroke-width=".5" fill="none"/>
+    </svg>
+
     <div class="title-section">
-      <p class="subtitle">You're invited</p>
       <h1 class="main-title">Save the Date</h1>
       <div class="divider"></div>
       <p class="tagline">A love story that began at arrivals</p>
@@ -1131,6 +1226,59 @@
       <div class="ground-glow"></div>
     </div>
 
+    <!-- Floral ground path from both gates merging at center -->
+    <svg class="floral-ground-path" viewBox="0 0 1000 30" preserveAspectRatio="none">
+      <!-- Left vine trail -->
+      <path d="M60 18 Q120 12 180 16 Q240 20 300 14 Q360 10 420 16 Q460 18 500 15" stroke="rgba(100,140,100,.2)" stroke-width="1.2" fill="none"/>
+      <!-- Right vine trail -->
+      <path d="M940 18 Q880 12 820 16 Q760 20 700 14 Q640 10 580 16 Q540 18 500 15" stroke="rgba(100,140,100,.2)" stroke-width="1.2" fill="none"/>
+      <!-- Flowers along left path -->
+      <circle cx="100" cy="16" r="3.5" fill="rgba(242,194,198,.3)"/>
+      <circle cx="100" cy="16" r="1.5" fill="rgba(232,145,154,.25)"/>
+      <circle cx="160" cy="14" r="2.5" fill="rgba(240,214,138,.2)"/>
+      <circle cx="220" cy="18" r="4" fill="rgba(242,194,198,.25)"/>
+      <circle cx="220" cy="18" r="1.8" fill="rgba(232,145,154,.2)"/>
+      <circle cx="280" cy="15" r="3" fill="rgba(212,160,167,.25)"/>
+      <circle cx="340" cy="12" r="2.5" fill="rgba(242,194,198,.2)"/>
+      <circle cx="400" cy="16" r="3.5" fill="rgba(240,214,138,.22)"/>
+      <circle cx="400" cy="16" r="1.5" fill="rgba(212,168,67,.18)"/>
+      <circle cx="450" cy="17" r="2" fill="rgba(242,194,198,.2)"/>
+      <!-- Center bloom -->
+      <circle cx="500" cy="15" r="5" fill="rgba(242,194,198,.3)"/>
+      <circle cx="500" cy="15" r="2.5" fill="rgba(232,145,154,.25)"/>
+      <circle cx="493" cy="12" r="3" fill="rgba(240,214,138,.2)"/>
+      <circle cx="507" cy="12" r="3" fill="rgba(240,214,138,.2)"/>
+      <circle cx="496" cy="19" r="2.5" fill="rgba(212,160,167,.22)"/>
+      <circle cx="504" cy="19" r="2.5" fill="rgba(212,160,167,.22)"/>
+      <!-- Flowers along right path -->
+      <circle cx="550" cy="17" r="2" fill="rgba(242,194,198,.2)"/>
+      <circle cx="600" cy="16" r="3.5" fill="rgba(240,214,138,.22)"/>
+      <circle cx="600" cy="16" r="1.5" fill="rgba(212,168,67,.18)"/>
+      <circle cx="660" cy="12" r="2.5" fill="rgba(242,194,198,.2)"/>
+      <circle cx="720" cy="15" r="3" fill="rgba(212,160,167,.25)"/>
+      <circle cx="780" cy="18" r="4" fill="rgba(242,194,198,.25)"/>
+      <circle cx="780" cy="18" r="1.8" fill="rgba(232,145,154,.2)"/>
+      <circle cx="840" cy="14" r="2.5" fill="rgba(240,214,138,.2)"/>
+      <circle cx="900" cy="16" r="3.5" fill="rgba(242,194,198,.3)"/>
+      <circle cx="900" cy="16" r="1.5" fill="rgba(232,145,154,.25)"/>
+      <!-- Tiny leaf accents -->
+      <path d="M130 14 Q125 11 122 14 Q125 17 130 14" fill="rgba(100,140,100,.12)"/>
+      <path d="M250 16 Q245 13 242 16 Q245 19 250 16" fill="rgba(100,140,100,.1)"/>
+      <path d="M370 13 Q365 10 362 13 Q365 16 370 13" fill="rgba(100,140,100,.12)"/>
+      <path d="M480 16 Q475 13 472 16 Q475 19 480 16" fill="rgba(100,140,100,.1)"/>
+      <path d="M520 16 Q525 13 528 16 Q525 19 520 16" fill="rgba(100,140,100,.1)"/>
+      <path d="M630 13 Q635 10 638 13 Q635 16 630 13" fill="rgba(100,140,100,.12)"/>
+      <path d="M750 16 Q755 13 758 16 Q755 19 750 16" fill="rgba(100,140,100,.1)"/>
+      <path d="M870 14 Q875 11 878 14 Q875 17 870 14" fill="rgba(100,140,100,.12)"/>
+      <!-- Tiny petal scatter -->
+      <circle cx="140" cy="20" r="1.5" fill="rgba(242,194,198,.15)"/>
+      <circle cx="310" cy="10" r="1.2" fill="rgba(240,214,138,.12)"/>
+      <circle cx="430" cy="20" r="1" fill="rgba(212,160,167,.12)"/>
+      <circle cx="570" cy="20" r="1" fill="rgba(212,160,167,.12)"/>
+      <circle cx="690" cy="10" r="1.2" fill="rgba(240,214,138,.12)"/>
+      <circle cx="860" cy="20" r="1.5" fill="rgba(242,194,198,.15)"/>
+    </svg>
+
     <!-- Natural airplane SVG -->
     <svg class="airplane-svg" width="60" height="22" viewBox="0 0 60 22">
       <path d="M2 12 L18 10 L22 4 L26 10 L52 8 L58 5 L58 9 L52 10 L26 12 L22 18 L18 12 L2 14 Z"
@@ -1142,272 +1290,256 @@
 
     <!-- Characters -->
     <div class="characters-container">
-      <!-- GROOM -->
+      <!-- GROOM (slimmer, no bag) -->
       <div class="character him" id="him">
-        <svg class="him-svg" width="60" height="140" viewBox="0 0 60 140" fill="none">
-          <ellipse cx="30" cy="138" rx="18" ry="2" fill="rgba(0,0,0,.12)" />
-          <!-- Legs (jeans, broader build) -->
-          <g class="walk-leg-l" style="transform-origin:22px 82px">
-            <path d="M16 82 Q15 85 15 94 L15.5 112 Q16 117 17 119 L27 119 Q27.5 117 28 112 L28 94 Q28 85 27 82 Z" fill="#2c4a7c" />
-            <path d="M17 100 Q21.5 102 26 100" stroke="rgba(30,40,80,.25)" stroke-width=".5" fill="none" />
-            <path d="M14 118 Q14 123 15 124 L28 124 Q30 123 30 121 L29 118 Z" fill="#2a2a36" />
-            <path d="M15 123 L28 123" stroke="rgba(255,255,255,.06)" stroke-width=".3" />
+        <svg class="him-svg" width="50" height="130" viewBox="0 0 50 130" fill="none">
+          <ellipse cx="25" cy="128" rx="14" ry="2" fill="rgba(0,0,0,.1)" />
+          <!-- Legs (blue jeans, tapered) -->
+          <g class="walk-leg-l" style="transform-origin:18px 74px">
+            <path d="M13 74 Q12 78 12.5 88 L13 104 Q13.5 109 15 111 L22 111 Q23 109 23 104 L23 88 Q23 78 22 74 Z" fill="#3d6898" />
+            <path d="M15 92 Q18 93 21 92" stroke="rgba(30,50,90,.2)" stroke-width=".4" fill="none" />
+            <path d="M11 110 Q11 114 12 115 L23 115 Q24 114 24 112 L23 110 Z" fill="#5c3a20" />
           </g>
-          <g class="walk-leg-r" style="transform-origin:38px 82px">
-            <path d="M32 82 Q31 85 31 94 L31.5 112 Q32 117 33 119 L43 119 Q43.5 117 44 112 L44 94 Q44 85 43 82 Z" fill="#2c4a7c" />
-            <path d="M33 100 Q37.5 102 42 100" stroke="rgba(30,40,80,.25)" stroke-width=".5" fill="none" />
-            <path d="M30 118 Q30 123 31 124 L44 124 Q46 123 46 121 L45 118 Z" fill="#2a2a36" />
-            <path d="M31 123 L44 123" stroke="rgba(255,255,255,.06)" stroke-width=".3" />
+          <g class="walk-leg-r" style="transform-origin:32px 74px">
+            <path d="M27 74 Q26 78 26.5 88 L27 104 Q27.5 109 29 111 L36 111 Q37 109 37 104 L37 88 Q37 78 36 74 Z" fill="#3d6898" />
+            <path d="M29 92 Q32 93 35 92" stroke="rgba(30,50,90,.2)" stroke-width=".4" fill="none" />
+            <path d="M25 110 Q25 114 26 115 L37 115 Q38 114 38 112 L37 110 Z" fill="#5c3a20" />
           </g>
-          <!-- Belt -->
-          <path d="M14 78 Q14 77 15 77 L45 77 Q46 77 46 78 L46 82 Q46 83 45 83 L15 83 Q14 83 14 82 Z" fill="#3a2a1a" />
-          <rect x="27" y="77.5" width="6" height="5" rx="1" fill="#c4a043" />
-          <!-- White shirt (broader, fuller torso) -->
-          <path d="M16 42 Q13 46 11 52 Q10 60 11 68 L11 79 Q18 80 30 80 Q42 80 49 79 L49 68 Q50 60 49 52 Q47 46 44 42 Z" fill="#f2f0ec" />
-          <path d="M16 42 Q13 46 11 52 L11 79 L49 79 L49 52 Q47 46 44 42 Z" stroke="#e0dcd5" stroke-width=".4" fill="none" />
+          <!-- White shirt (slim fit, untucked) -->
+          <path d="M14 37 Q12 40 12 46 Q12 54 12 62 L12 76 Q18 77 25 77 Q32 77 38 76 L38 62 Q38 54 38 46 Q38 40 36 37 Z" fill="#f0ede8" />
+          <path d="M12 74 Q18 77 25 77 Q32 77 38 74" stroke="rgba(180,175,165,.3)" stroke-width=".3" fill="none" />
           <!-- Collar -->
-          <path d="M23 40 L30 47 L37 40" fill="none" stroke="#d8d4cc" stroke-width="1" />
-          <circle cx="30" cy="53" r=".8" fill="#ccc" />
-          <circle cx="30" cy="60" r=".8" fill="#ccc" />
-          <circle cx="30" cy="67" r=".8" fill="#ccc" />
-          <!-- Arms (broader, matching fuller build) -->
-          <g class="walk-arm-l" style="transform-origin:16px 44px">
-            <path d="M5 42 Q3 43 3 47 L4 58 Q4.5 60 6 60 L13 60 Q14.5 60 14 58 L14 47 Q14 43 12 42 Z" fill="#f2f0ec" />
-            <path d="M4.5 59 Q4 61 4.5 65 L5 72 Q5.5 74 7 74 L12 74 Q13.5 74 13.5 72 L13 65 Q13.5 61 13 59 Z" fill="var(--skin)" />
-            <path d="M5 73 Q4.5 75 5 77 Q6 78 7.5 78 L11.5 78 Q13 78 13.5 77 Q14 75 13.5 73 Z" fill="var(--skin)" />
-            <path d="M6 77 L6 79" stroke="var(--skin-sh)" stroke-width=".5" stroke-linecap="round" />
-            <path d="M8 77.5 L8 79.5" stroke="var(--skin-sh)" stroke-width=".5" stroke-linecap="round" />
-            <path d="M10 77.5 L10 79" stroke="var(--skin-sh)" stroke-width=".5" stroke-linecap="round" />
-            <path d="M12 77 L12 78.5" stroke="var(--skin-sh)" stroke-width=".5" stroke-linecap="round" />
+          <path d="M20 36 Q21 33 22 35 L25 40 L28 35 Q29 33 30 36" fill="#f0ede8" stroke="rgba(180,175,165,.3)" stroke-width=".4" />
+          <path d="M21 35 L25 40" stroke="rgba(180,175,165,.3)" stroke-width=".4" fill="none" />
+          <path d="M29 35 L25 40" stroke="rgba(180,175,165,.3)" stroke-width=".4" fill="none" />
+          <!-- Buttons -->
+          <circle cx="25" cy="46" r=".6" fill="rgba(180,175,165,.5)" />
+          <circle cx="25" cy="52" r=".6" fill="rgba(180,175,165,.5)" />
+          <circle cx="25" cy="58" r=".6" fill="rgba(180,175,165,.5)" />
+          <circle cx="25" cy="64" r=".6" fill="rgba(180,175,165,.5)" />
+          <circle cx="25" cy="70" r=".6" fill="rgba(180,175,165,.5)" />
+          <!-- Shirt pocket -->
+          <path d="M17 46 L17 52 L21 52 L21 46" stroke="rgba(180,175,165,.2)" stroke-width=".3" fill="none" />
+          <!-- Arms -->
+          <g class="walk-arm-l" style="transform-origin:13px 38px">
+            <path d="M5 37 Q4 38 4 42 L5 53 Q5 55 6 55 L11 55 Q12 55 12 53 L12 42 Q12 38 10 37 Z" fill="#f0ede8" />
+            <path d="M5 54 Q5 56 5.5 60 L6 66 Q6.5 68 7.5 68 L10.5 68 Q11.5 68 11.5 66 L11 60 Q11.5 56 11 54 Z" fill="var(--skin)" />
+            <path d="M5.5 67 Q5 69 5.5 71 Q6 72 7 72 L10 72 Q11 72 11.5 71 Q12 69 11.5 67 Z" fill="var(--skin)" />
           </g>
-          <g class="walk-arm-r" style="transform-origin:44px 44px">
-            <path d="M46 42 Q44 43 44 47 L45 58 Q45.5 60 47 60 L54 60 Q55.5 60 55 58 L55 47 Q55 43 53 42 Z" fill="#f2f0ec" />
-            <path d="M45.5 59 Q45 61 45.5 65 L46 72 Q46.5 74 48 74 L53 74 Q54.5 74 54.5 72 L54 65 Q54.5 61 54 59 Z" fill="var(--skin)" />
-            <path d="M46 73 Q45.5 75 46 77 Q47 78 48.5 78 L52.5 78 Q54 78 54.5 77 Q55 75 54.5 73 Z" fill="var(--skin)" />
-            <path d="M47 77 L47 79" stroke="var(--skin-sh)" stroke-width=".5" stroke-linecap="round" />
-            <path d="M49 77.5 L49 79.5" stroke="var(--skin-sh)" stroke-width=".5" stroke-linecap="round" />
-            <path d="M51 77.5 L51 79" stroke="var(--skin-sh)" stroke-width=".5" stroke-linecap="round" />
-            <path d="M53 77 L53 78.5" stroke="var(--skin-sh)" stroke-width=".5" stroke-linecap="round" />
+          <g class="walk-arm-r" style="transform-origin:37px 38px">
+            <path d="M38 37 Q37 38 37 42 L38 53 Q38 55 39 55 L44 55 Q45 55 45 53 L45 42 Q45 38 43 37 Z" fill="#f0ede8" />
+            <path d="M38 54 Q38 56 38.5 60 L39 66 Q39.5 68 40.5 68 L43.5 68 Q44.5 68 44.5 66 L44 60 Q44.5 56 44 54 Z" fill="var(--skin)" />
+            <!-- Watch -->
+            <rect x="38" y="54" width="7" height="2.5" rx="1" fill="#2a2a30" />
+            <rect x="39.5" y="54.5" width="4" height="1.5" rx=".5" fill="rgba(60,60,70,.8)" />
+            <path d="M41 55 L41.5 56" stroke="rgba(200,200,210,.3)" stroke-width=".3" />
+            <path d="M38.5 67 Q38 69 38.5 71 Q39 72 40 72 L43 72 Q44 72 44.5 71 Q45 69 44.5 67 Z" fill="var(--skin)" />
           </g>
-          <!-- Neck (shorter, broader) -->
-          <path d="M24 32 Q24 35 24.5 40 L35.5 40 Q36 35 36 32 Z" fill="var(--skin)" />
-          <!-- Gold chain necklace -->
-          <path d="M24.5 38 Q27 41 30 41.5 Q33 41 35.5 38" stroke="#d4a843" stroke-width="1" fill="none" />
-          <path d="M25 39 Q27.5 42 30 42.5 Q32.5 42 35 39" stroke="#c4983a" stroke-width=".6" fill="none" />
-          <!-- Head (rounder, fuller face) -->
-          <ellipse cx="30" cy="19" rx="15" ry="16" fill="var(--skin)" />
-          <!-- Double chin hint -->
-          <path d="M22 31 Q30 34 38 31" stroke="var(--skin-sh)" stroke-width=".5" fill="none" opacity=".2" />
-          <!-- Short black hair (neat, slightly thin on top) -->
-          <path d="M15 14 Q15 2 30 1 Q45 2 45 14 Q44 8 38 5 Q30 2 22 5 Q16 8 15 14Z" fill="#0a0a0a" />
-          <!-- Hair sides -->
-          <path d="M15 14 L14 20 Q15 17 17 14Z" fill="#0a0a0a" />
-          <path d="M45 14 L46 20 Q45 17 43 14Z" fill="#0a0a0a" />
-          <!-- Subtle hair texture -->
-          <path d="M22 3 Q28 1 36 3" stroke="rgba(40,40,40,.3)" stroke-width=".5" fill="none" />
-          <path d="M20 5 Q27 2 34 4" stroke="rgba(40,40,40,.2)" stroke-width=".4" fill="none" />
-          <!-- Tilak on forehead -->
-          <ellipse cx="30" cy="7" rx="1.8" ry="2.5" fill="#d44030" opacity=".7" />
-          <circle cx="30" cy="6" r=".8" fill="#cc3020" opacity=".5" />
-          <!-- Eyebrows (thick, natural) -->
-          <path d="M21 13 Q23 11 27 12.5" stroke="#0a0a0a" stroke-width="1.5" fill="none" stroke-linecap="round" />
-          <path d="M33 12.5 Q37 11 39 13" stroke="#0a0a0a" stroke-width="1.5" fill="none" stroke-linecap="round" />
-          <!-- Glasses (rectangular wire frame) -->
-          <rect x="19" y="14" width="10" height="7" rx="1.5" fill="none" stroke="rgba(180,160,120,.7)" stroke-width=".9" />
-          <rect x="31" y="14" width="10" height="7" rx="1.5" fill="none" stroke="rgba(180,160,120,.7)" stroke-width=".9" />
-          <!-- Glasses bridge -->
-          <path d="M29 17 L31 17" stroke="rgba(180,160,120,.7)" stroke-width=".8" />
-          <!-- Glasses arms -->
-          <path d="M19 16 L15 15" stroke="rgba(180,160,120,.5)" stroke-width=".6" />
-          <path d="M41 16 L45 15" stroke="rgba(180,160,120,.5)" stroke-width=".6" />
-          <!-- Lens reflection -->
-          <path d="M21 15.5 L23 15 L23 16" stroke="rgba(255,255,255,.12)" stroke-width=".4" fill="none" />
-          <path d="M33 15.5 L35 15 L35 16" stroke="rgba(255,255,255,.12)" stroke-width=".4" fill="none" />
-          <!-- Eyes behind glasses (happy crescent) -->
-          <path d="M22 18 Q24.5 15.5 27 18" stroke="#0a0a0a" stroke-width="1.4" fill="none" stroke-linecap="round" />
-          <path d="M33 18 Q35.5 15.5 38 18" stroke="#0a0a0a" stroke-width="1.4" fill="none" stroke-linecap="round" />
-          <!-- Nose (broader, friendly) -->
-          <path d="M28 21 Q30 24 32 21" stroke="var(--skin-sh)" stroke-width=".9" fill="none" />
-          <path d="M28.5 23 Q30 24.5 31.5 23" stroke="var(--skin-sh)" stroke-width=".5" fill="none" opacity=".5" />
-          <!-- Big warm smile (broad, teeth showing) -->
-          <path d="M22 26 Q30 33 38 26" stroke="#c04545" stroke-width="1.4" fill="none" stroke-linecap="round" />
-          <!-- Teeth -->
-          <path d="M24 27 Q30 31 36 27" fill="rgba(255,255,255,.85)" stroke="none" />
-          <path d="M25 28 L25 29.5" stroke="rgba(200,200,200,.25)" stroke-width=".3" />
-          <path d="M28 29 L28 30.5" stroke="rgba(200,200,200,.25)" stroke-width=".3" />
-          <path d="M30 29.5 L30 31" stroke="rgba(200,200,200,.25)" stroke-width=".3" />
-          <path d="M32 29 L32 30.5" stroke="rgba(200,200,200,.25)" stroke-width=".3" />
-          <path d="M35 28 L35 29.5" stroke="rgba(200,200,200,.25)" stroke-width=".3" />
-          <!-- Lower lip -->
-          <path d="M24 28 Q30 33 36 28" stroke="#b84040" stroke-width=".8" fill="none" />
-          <!-- Cheeks (fuller face blush) -->
-          <circle cx="19" cy="24" r="3.5" fill="rgba(220,120,110,.1)" />
-          <circle cx="41" cy="24" r="3.5" fill="rgba(220,120,110,.1)" />
-          <!-- Dimple hints -->
-          <path d="M22 27 Q21 28 22 29" stroke="var(--skin-sh)" stroke-width=".4" fill="none" opacity=".25" />
-          <path d="M38 27 Q39 28 38 29" stroke="var(--skin-sh)" stroke-width=".4" fill="none" opacity=".25" />
+          <!-- Neck -->
+          <path d="M21 27 Q21 30 21.5 36 L28.5 36 Q29 30 29 27 Z" fill="var(--skin)" />
+          <!-- Head -->
+          <ellipse cx="25" cy="16" rx="12" ry="13.5" fill="var(--skin)" />
           <!-- Ears -->
-          <ellipse cx="15" cy="19" rx="2.5" ry="4" fill="var(--skin)" />
-          <path d="M14 17 Q13 19 14 21" stroke="var(--skin-sh)" stroke-width=".4" fill="none" opacity=".3" />
-          <ellipse cx="45" cy="19" rx="2.5" ry="4" fill="var(--skin)" />
-          <path d="M46 17 Q47 19 46 21" stroke="var(--skin-sh)" stroke-width=".4" fill="none" opacity=".3" />
-          <!-- Suitcase -->
-          <rect x="0" y="74" width="10" height="14" rx="2" fill="#4a3020" stroke="#5a4030" stroke-width=".4" />
-          <rect x="3" y="70" width="5" height="4" rx="1.5" fill="none" stroke="#5a4030" stroke-width="1" />
+          <ellipse cx="13" cy="16" rx="1.8" ry="3" fill="var(--skin)" />
+          <ellipse cx="37" cy="16" rx="1.8" ry="3" fill="var(--skin)" />
+          <!-- Dark brown hair -->
+          <path d="M13 12 Q13 1 25 -1 Q37 1 37 12 Q36 6 32 3 Q25 0 18 3 Q14 6 13 12Z" fill="#2d1a0e" />
+          <path d="M15 4 Q20 -2 25 -1.5 Q30 -2 35 4 Q33 1 29 -1 Q21 -1 17 1 Q15 2 15 4Z" fill="#3a2214" />
+          <path d="M19 1 Q20 3 20 6" stroke="rgba(80,50,20,.25)" stroke-width=".4" />
+          <path d="M19 2 Q23 0 30 1 Q36 3 37 6 Q35 3 30 1 Q23 0 19 2Z" fill="#3a2214" />
+          <path d="M13 12 L12 17 Q13 14 14 12Z" fill="#2d1a0e" />
+          <path d="M37 12 L38 17 Q37 14 36 12Z" fill="#2d1a0e" />
+          <!-- Beard -->
+          <path d="M15 23 Q17 27 20 29 Q25 31 30 29 Q33 27 35 23" stroke="rgba(45,26,14,.35)" stroke-width="1" fill="none" stroke-linecap="round" />
+          <path d="M16 24 Q18 28 21 30 Q25 31 29 30 Q32 28 34 24" stroke="rgba(45,26,14,.2)" stroke-width=".7" fill="none" />
+          <!-- Eyebrows -->
+          <path d="M17 10 Q19 8 23 10" stroke="#2d1a0e" stroke-width="1.1" fill="none" stroke-linecap="round" />
+          <path d="M27 10 Q31 8 33 10" stroke="#2d1a0e" stroke-width="1.1" fill="none" stroke-linecap="round" />
+          <!-- Glasses -->
+          <rect x="15.5" y="11.5" width="8.5" height="6" rx="1.5" fill="none" stroke="rgba(100,70,40,.55)" stroke-width=".7" />
+          <rect x="26" y="11.5" width="8.5" height="6" rx="1.5" fill="none" stroke="rgba(100,70,40,.55)" stroke-width=".7" />
+          <path d="M24 14 L26 14" stroke="rgba(100,70,40,.55)" stroke-width=".6" />
+          <path d="M15.5 13.5 L13 12.5" stroke="rgba(100,70,40,.4)" stroke-width=".5" />
+          <path d="M34.5 13.5 L37 12.5" stroke="rgba(100,70,40,.4)" stroke-width=".5" />
+          <!-- Eyes -->
+          <path d="M18 15 Q20 12.5 22 15" stroke="#1a0a00" stroke-width="1.2" fill="none" stroke-linecap="round" />
+          <path d="M28 15 Q30 12.5 32 15" stroke="#1a0a00" stroke-width="1.2" fill="none" stroke-linecap="round" />
+          <!-- Nose -->
+          <path d="M23.5 18 Q25 20 26.5 18" stroke="var(--skin-sh)" stroke-width=".6" fill="none" />
+          <!-- Smile -->
+          <path d="M19 22 Q25 27 31 22" stroke="#b84545" stroke-width="1" fill="none" stroke-linecap="round" />
+          <path d="M21 23 Q25 26 29 23" fill="rgba(255,255,255,.8)" stroke="none" />
         </svg>
       </div>
 
-      <!-- BRIDE -->
+      <!-- BRIDE (modern hair, half sleeves, bouquet in arm) -->
       <div class="character her" id="her">
-        <svg class="her-svg" width="64" height="140" viewBox="0 0 64 140" fill="none">
-          <ellipse cx="32" cy="138" rx="20" ry="2" fill="rgba(0,0,0,.08)" />
-          <!-- White dress skirt (fuller, elegant) -->
-          <path class="dress-flow" d="M24 68 Q16 95 6 126 Q16 133 32 133 Q48 133 58 126 Q48 95 40 68 Z"
-            fill="rgba(255,255,255,.88)" stroke="rgba(230,230,235,.25)" stroke-width=".4" />
-          <!-- Dress shimmer/embroidery details -->
-          <path d="M22 72 Q24 96 17 124" stroke="rgba(255,255,255,.12)" stroke-width="1" fill="none" />
-          <path d="M42 72 Q40 96 47 124" stroke="rgba(255,255,255,.12)" stroke-width="1" fill="none" />
-          <!-- Subtle embroidery pattern on dress -->
-          <path d="M26 80 Q28 82 30 80" stroke="rgba(212,168,67,.06)" stroke-width=".5" fill="none" />
-          <path d="M34 85 Q36 87 38 85" stroke="rgba(212,168,67,.06)" stroke-width=".5" fill="none" />
-          <path d="M24 95 Q26 97 28 95" stroke="rgba(212,168,67,.06)" stroke-width=".5" fill="none" />
-          <!-- Legs peeping under dress -->
-          <g class="walk-leg-l" style="transform-origin:24px 122px">
-            <path d="M21 122 Q20.5 126 21 130 L27 130 Q27.5 126 27 122 Z" fill="var(--skin)" />
-            <path d="M19 129 Q19 132 20 133 L28 133 Q29 132 28.5 130 L27 129 Z" fill="rgba(255,255,255,.55)" />
+        <svg class="her-svg" width="92" height="145" viewBox="-15 -10 92 145" fill="none">
+          <ellipse cx="31" cy="128" rx="18" ry="2" fill="rgba(0,0,0,.08)" />
+          <!-- A-line dress skirt with floral embroidery -->
+          <path class="dress-flow" d="M23 60 Q14 85 4 116 Q14 124 31 124 Q48 124 58 116 Q48 85 39 60 Z"
+            fill="rgba(255,255,255,.9)" stroke="rgba(200,195,185,.2)" stroke-width=".4" />
+          <!-- Dress folds -->
+          <path d="M19 65 Q21 90 14 116" stroke="rgba(220,215,205,.12)" stroke-width=".8" fill="none" />
+          <path d="M31 62 Q31 90 31 120" stroke="rgba(220,215,205,.08)" stroke-width=".6" fill="none" />
+          <path d="M43 65 Q41 90 48 116" stroke="rgba(220,215,205,.12)" stroke-width=".8" fill="none" />
+          <!-- Rich floral embroidery on dress -->
+          <path d="M18 72 Q20 74 22 72 Q20 70 18 72Z" fill="rgba(230,225,215,.12)" />
+          <path d="M26 78 Q28 80 30 78 Q28 76 26 78Z" fill="rgba(230,225,215,.12)" />
+          <path d="M36 74 Q38 76 40 74 Q38 72 36 74Z" fill="rgba(230,225,215,.12)" />
+          <path d="M14 85 Q16 87 18 85 Q16 83 14 85Z" fill="rgba(230,225,215,.1)" />
+          <path d="M40 85 Q42 87 44 85 Q42 83 40 85Z" fill="rgba(230,225,215,.1)" />
+          <path d="M22 92 Q24 94 26 92 Q24 90 22 92Z" fill="rgba(230,225,215,.1)" />
+          <path d="M34 95 Q36 97 38 95 Q36 93 34 95Z" fill="rgba(230,225,215,.08)" />
+          <path d="M10 100 Q12 102 14 100 Q12 98 10 100Z" fill="rgba(230,225,215,.07)" />
+          <path d="M46 100 Q48 102 50 100 Q48 98 46 100Z" fill="rgba(230,225,215,.07)" />
+          <path d="M28 105 Q30 107 32 105 Q30 103 28 105Z" fill="rgba(230,225,215,.06)" />
+          <path d="M18 108 Q20 110 22 108 Q20 106 18 108Z" fill="rgba(230,225,215,.06)" />
+          <path d="M40 110 Q42 112 44 110 Q42 108 40 110Z" fill="rgba(230,225,215,.05)" />
+          <!-- Floral vine curves on dress -->
+          <path d="M20 72 Q18 80 22 88 Q18 94 20 100" stroke="rgba(220,215,205,.06)" stroke-width=".8" fill="none" />
+          <path d="M42 72 Q44 80 40 88 Q44 94 42 100" stroke="rgba(220,215,205,.06)" stroke-width=".8" fill="none" />
+          <!-- Waist cinch -->
+          <path d="M23 60 L39 60" stroke="rgba(200,195,185,.25)" stroke-width=".5" />
+          <!-- Legs under dress -->
+          <g class="walk-leg-l" style="transform-origin:25px 114px">
+            <path d="M22 114 Q21.5 118 22 121 L28 121 Q28.5 118 28 114 Z" fill="var(--skin)" />
+            <path d="M20 120 Q20 123 21 124 L29 124 Q30 123 29.5 121 L28 120 Z" fill="rgba(255,255,255,.5)" />
           </g>
-          <g class="walk-leg-r" style="transform-origin:40px 122px">
-            <path d="M37 122 Q36.5 126 37 130 L43 130 Q43.5 126 43 122 Z" fill="var(--skin)" />
-            <path d="M35 129 Q35 132 36 133 L44 133 Q45 132 44.5 130 L43 129 Z" fill="rgba(255,255,255,.55)" />
+          <g class="walk-leg-r" style="transform-origin:37px 114px">
+            <path d="M34 114 Q33.5 118 34 121 L40 121 Q40.5 118 40 114 Z" fill="var(--skin)" />
+            <path d="M32 120 Q32 123 33 124 L41 124 Q42 123 41.5 121 L40 120 Z" fill="rgba(255,255,255,.5)" />
           </g>
-          <!-- Dress top (fuller, with embroidered neckline) -->
-          <path d="M22 40 Q19 44 18 50 L18 69 L46 69 L46 50 Q45 44 42 40 Z" fill="rgba(255,255,255,.9)"
-            stroke="rgba(230,230,235,.25)" stroke-width=".4" />
-          <!-- Saree-style drape hint on shoulder -->
-          <path d="M18 50 Q14 52 12 56 L14 58 Q16 54 20 52 Z" fill="rgba(255,255,255,.7)" />
-          <!-- Neckline (V-shaped like saree blouse) -->
-          <path d="M24 40 Q28 46 32 44 Q36 46 40 40" fill="none" stroke="rgba(210,210,215,.3)" stroke-width=".8" />
-          <!-- Arms (feminine, natural) -->
-          <g class="walk-arm-l" style="transform-origin:20px 42px">
-            <path d="M10 40 Q8 41 8 45 L9 56 Q9 58 10.5 58 L16 58 Q17.5 58 17 56 L17 45 Q17 41 15 40 Z" fill="var(--skin)" />
-            <path d="M9.5 57 Q9 59 9.5 63 L10 68 Q10.5 70 12 70 L15 70 Q16.5 70 16.5 68 L16 63 Q16.5 59 16 57 Z" fill="var(--skin)" />
-            <path d="M10 69 Q9.5 71 10 73 Q10.5 74 11.5 74 L14.5 74 Q15.5 74 16 73 Q16.5 71 16 69 Z" fill="var(--skin)" />
-            <path d="M11 73 L11 75" stroke="var(--skin-sh)" stroke-width=".5" stroke-linecap="round" />
-            <path d="M12.5 73.5 L12.5 75.5" stroke="var(--skin-sh)" stroke-width=".5" stroke-linecap="round" />
-            <path d="M14 73.5 L14 75" stroke="var(--skin-sh)" stroke-width=".5" stroke-linecap="round" />
-            <path d="M15.5 73 L15.5 74.5" stroke="var(--skin-sh)" stroke-width=".5" stroke-linecap="round" />
+          <!-- Bodice (fitted, boat neckline) -->
+          <path d="M23 34 Q20 38 19 44 L19 61 L43 61 L43 44 Q42 38 39 34 Z" fill="rgba(255,255,255,.92)"
+            stroke="rgba(200,195,185,.2)" stroke-width=".4" />
+          <!-- Bodice floral embroidery -->
+          <path d="M25 40 Q27 42 29 40 Q27 38 25 40Z" fill="rgba(230,225,215,.1)" />
+          <path d="M33 42 Q35 44 37 42 Q35 40 33 42Z" fill="rgba(230,225,215,.1)" />
+          <path d="M28 48 Q30 50 32 48 Q30 46 28 48Z" fill="rgba(230,225,215,.08)" />
+          <path d="M23 50 Q25 52 27 50 Q25 48 23 50Z" fill="rgba(230,225,215,.06)" />
+          <path d="M35 50 Q37 52 39 50 Q37 48 35 50Z" fill="rgba(230,225,215,.06)" />
+          <!-- Boat neckline -->
+          <path d="M23 34 Q27 32 31 32.5 Q35 32 39 34" stroke="rgba(200,195,185,.25)" stroke-width=".5" fill="none" />
+          <!-- Arms (HALF SLEEVES to elbow, then bare skin) -->
+          <g class="walk-arm-l" style="transform-origin:20px 36px">
+            <!-- Half sleeve (to elbow) -->
+            <path d="M11 34 Q9 35 9 39 L10 49 Q10 51 11.5 51 L17 51 Q18.5 51 18 49 L18 39 Q18 35 16 34 Z" fill="rgba(255,255,255,.85)" />
+            <path d="M12 42 Q14 44 16 42" stroke="rgba(220,215,205,.12)" stroke-width=".4" fill="none" />
+            <!-- Bare forearm -->
+            <path d="M10.5 50 Q10 52 10.5 56 L11 62 Q11.5 64 13 64 L16 64 Q17.5 64 17.5 62 L17 56 Q17.5 52 17 50 Z" fill="var(--skin)" />
+            <!-- Hand -->
+            <path d="M11 63 Q10.5 65 11 67 Q11.5 68 12.5 68 L15.5 68 Q16.5 68 17 67 Q17.5 65 17 63 Z" fill="var(--skin)" />
+            <!-- Bouquet (inside arm group - moves with hand!) -->
+            <g class="bouquet-group" id="bouquetGroup">
+              <rect x="10" y="62" width="2.5" height="5" rx="1" fill="#3a6a3a" />
+              <circle cx="8" cy="58" r="2.5" fill="var(--petal-deep)" />
+              <circle cx="11.5" cy="56.5" r="3" fill="var(--petal-pink)" />
+              <circle cx="15" cy="58.5" r="2.3" fill="var(--rose-gold-light)" />
+              <circle cx="10" cy="54.5" r="1.8" fill="#f7d4d8" />
+              <circle cx="13" cy="55" r="1.5" fill="var(--petal-deep)" opacity=".6" />
+              <path d="M6 62 Q5 59 7 57" stroke="#4a8a4a" stroke-width=".4" fill="none" />
+              <path d="M14 62 Q16 59 15 57" stroke="#4a8a4a" stroke-width=".4" fill="none" />
+            </g>
           </g>
-          <g class="walk-arm-r" style="transform-origin:44px 42px">
-            <path d="M47 40 Q45 41 45 45 L46 56 Q46 58 47.5 58 L53 58 Q54.5 58 54 56 L54 45 Q54 41 52 40 Z" fill="var(--skin)" />
-            <path d="M46.5 57 Q46 59 46.5 63 L47 68 Q47.5 70 49 70 L52 70 Q53.5 70 53.5 68 L53 63 Q53.5 59 53 57 Z" fill="var(--skin)" />
-            <path d="M47 69 Q46.5 71 47 73 Q47.5 74 48.5 74 L51.5 74 Q52.5 74 53 73 Q53.5 71 53 69 Z" fill="var(--skin)" />
-            <path d="M48 73 L48 75" stroke="var(--skin-sh)" stroke-width=".5" stroke-linecap="round" />
-            <path d="M49.5 73.5 L49.5 75.5" stroke="var(--skin-sh)" stroke-width=".5" stroke-linecap="round" />
-            <path d="M51 73.5 L51 75" stroke="var(--skin-sh)" stroke-width=".5" stroke-linecap="round" />
-            <path d="M52.5 73 L52.5 74.5" stroke="var(--skin-sh)" stroke-width=".5" stroke-linecap="round" />
-          </g>
-          <!-- Bouquet -->
-          <g class="bouquet-group" id="bouquetGroup" transform="translate(20,58)">
-            <rect x="5" y="8" width="4" height="9" rx="1.5" fill="#3a6a3a" />
-            <circle cx="3" cy="4" r="4" fill="var(--petal-deep)" />
-            <circle cx="8" cy="2" r="4.5" fill="var(--petal-pink)" />
-            <circle cx="13" cy="5" r="3.8" fill="var(--rose-gold-light)" />
-            <circle cx="6" cy="-1" r="2.8" fill="#f7d4d8" />
-            <circle cx="10" cy="0" r="2.2" fill="var(--petal-deep)" opacity=".6" />
-            <path d="M1 11 Q-1 7 1 4" stroke="#4a8a4a" stroke-width=".7" fill="none" />
-            <path d="M12 11 Q15 7 13 4" stroke="#4a8a4a" stroke-width=".7" fill="none" />
+          <g class="walk-arm-r" style="transform-origin:42px 36px">
+            <!-- Half sleeve -->
+            <path d="M44 34 Q42 35 42 39 L43 49 Q43 51 44.5 51 L50 51 Q51.5 51 51 49 L51 39 Q51 35 49 34 Z" fill="rgba(255,255,255,.85)" />
+            <path d="M45 42 Q47 44 49 42" stroke="rgba(220,215,205,.12)" stroke-width=".4" fill="none" />
+            <!-- Bare forearm -->
+            <path d="M43.5 50 Q43 52 43.5 56 L44 62 Q44.5 64 46 64 L49 64 Q50.5 64 50.5 62 L50 56 Q50.5 52 50 50 Z" fill="var(--skin)" />
+            <!-- Hand -->
+            <path d="M44 63 Q43.5 65 44 67 Q44.5 68 45.5 68 L48.5 68 Q49.5 68 50 67 Q50.5 65 50 63 Z" fill="var(--skin)" />
           </g>
           <!-- Neck -->
-          <path d="M27 32 Q27 35 27.5 39 L36.5 39 Q37 35 37 32 Z" fill="var(--skin)" />
+          <path d="M27 26 Q27 29 27.5 33 L34.5 33 Q35 29 35 26 Z" fill="var(--skin)" />
 
-          <!-- === LONG BLACK HAIR (side-parted, flowing past shoulders as in photo) === -->
-          <!-- Hair behind head - left cascade -->
-          <g class="hair-flow-l" style="transform-origin:16px 16px">
-            <path d="M17 14 Q12 22 9 34 Q6 46 5 56 Q4 64 3 72 Q2 78 5 76 Q7 72 8 62 Q10 48 12 36 Q14 26 17 19Z" fill="#0a0a0a" />
-            <path d="M16 18 Q10 30 7 44 Q5 54 4 64 Q3 72 1 78 Q0 82 3 80 Q5 76 6 66 Q7 52 10 40 Q12 30 16 22Z" fill="#080808" />
-            <!-- Subtle wave texture -->
-            <path d="M8 32 Q6 38 7 44 Q5 50 6 56" stroke="rgba(40,40,40,.2)" stroke-width=".8" fill="none" />
-            <path d="M10 26 Q7 34 8 42 Q6 48 7 54" stroke="rgba(30,30,30,.12)" stroke-width=".6" fill="none" />
+          <!-- === MODERN VOLUMINOUS HAIR (center-parted, full body, flowing) === -->
+          <!-- Hair behind head - LEFT thick flowing waves -->
+          <g class="hair-flow-l" style="transform-origin:16px 14px">
+            <!-- Outer layer - wider spread -->
+            <path d="M19 7 Q9 14 2 24 Q-3 36 -5 48 Q-6 56 -5 64 Q-3 58 -2 50 Q0 38 4 26 Q9 16 19 9Z" fill="#2d1a0e" />
+            <!-- Middle layer -->
+            <path d="M18 9 Q10 16 4 28 Q0 40 -2 52 Q-3 58 -1 62 Q0 56 1 48 Q3 36 7 26 Q12 16 18 11Z" fill="#3a2214" />
+            <!-- Inner layer -->
+            <path d="M19 10 Q12 17 7 28 Q3 38 2 48 Q1 54 3 58 Q4 52 5 44 Q6 34 10 26 Q14 18 19 12Z" fill="#4a3020" />
+            <!-- Wave texture lines -->
+            <path d="M-1 30 Q-4 40 -2 50 Q-4 56 -3 62" stroke="rgba(80,50,25,.18)" stroke-width="1.2" fill="none" />
+            <path d="M3 26 Q0 36 2 44 Q-1 50 0 56" stroke="rgba(70,40,20,.12)" stroke-width="1" fill="none" />
+            <path d="M7 22 Q4 32 5 40 Q3 46 4 52" stroke="rgba(65,35,18,.08)" stroke-width=".8" fill="none" />
+            <!-- Tapered curled ends -->
+            <path d="M-6 60 Q-8 66 -6 70 Q-4 68 -4 64" fill="#2d1a0e" />
+            <path d="M-2 58 Q-4 64 -2 68 Q0 66 0 62" fill="#3a2214" />
+            <path d="M2 54 Q0 60 2 64 Q4 62 3 58" fill="#4a3020" />
           </g>
-          <!-- Hair behind head - right cascade (shorter on this side, side-parted) -->
-          <g class="hair-flow-r" style="transform-origin:48px 16px">
-            <path d="M47 14 Q52 22 55 34 Q58 46 59 56 Q60 64 61 72 Q62 78 59 76 Q57 72 56 62 Q54 48 52 36 Q50 26 47 19Z" fill="#0a0a0a" />
-            <path d="M48 18 Q54 30 57 44 Q59 54 60 64 Q61 72 63 78 Q64 82 61 80 Q59 76 58 66 Q57 52 54 40 Q52 30 48 22Z" fill="#080808" />
-            <path d="M54 32 Q56 38 55 44 Q57 50 56 56" stroke="rgba(40,40,40,.2)" stroke-width=".8" fill="none" />
+          <!-- Hair behind head - RIGHT thick flowing waves -->
+          <g class="hair-flow-r" style="transform-origin:46px 14px">
+            <!-- Outer layer -->
+            <path d="M43 7 Q53 14 60 24 Q65 36 67 48 Q68 56 67 64 Q65 58 64 50 Q62 38 58 26 Q53 16 43 9Z" fill="#2d1a0e" />
+            <!-- Middle layer -->
+            <path d="M44 9 Q52 16 58 28 Q62 40 64 52 Q65 58 63 62 Q62 56 61 48 Q59 36 55 26 Q50 16 44 11Z" fill="#3a2214" />
+            <!-- Inner layer -->
+            <path d="M43 10 Q50 17 55 28 Q59 38 60 48 Q61 54 59 58 Q58 52 57 44 Q56 34 52 26 Q48 18 43 12Z" fill="#4a3020" />
+            <!-- Wave texture lines -->
+            <path d="M63 30 Q66 40 64 50 Q66 56 65 62" stroke="rgba(80,50,25,.18)" stroke-width="1.2" fill="none" />
+            <path d="M59 26 Q62 36 60 44 Q63 50 62 56" stroke="rgba(70,40,20,.12)" stroke-width="1" fill="none" />
+            <path d="M55 22 Q58 32 57 40 Q59 46 58 52" stroke="rgba(65,35,18,.08)" stroke-width=".8" fill="none" />
+            <!-- Tapered curled ends -->
+            <path d="M68 60 Q70 66 68 70 Q66 68 66 64" fill="#2d1a0e" />
+            <path d="M64 58 Q66 64 64 68 Q62 66 62 62" fill="#3a2214" />
+            <path d="M60 54 Q62 60 60 64 Q58 62 59 58" fill="#4a3020" />
           </g>
-          <!-- Head (slightly fuller/oval face) -->
-          <ellipse cx="32" cy="19" rx="15" ry="16" fill="var(--skin)" />
-          <!-- Hair top (side-parted, left part as in photo) -->
-          <path d="M17 15 Q16 2 32 1 Q48 2 47 15 Q47 8 40 5 Q32 2 24 5 Q18 8 17 15Z" fill="#0a0a0a" />
-          <!-- Side part (left side) -->
-          <path d="M24 1 Q25 4 25 8" stroke="rgba(60,60,60,.3)" stroke-width=".5" />
-          <!-- Hair swept over from part -->
-          <path d="M24 2 Q28 0 36 2 Q42 4 46 8 Q43 4 36 2 Q28 1 24 3Z" fill="#111" />
-          <!-- Left side face-framing hair -->
-          <path d="M17 15 Q15 20 13 26 Q12 30 13 28 Q14 24 16 19 Q17 16 18 15Z" fill="#0a0a0a" />
-          <!-- Right side face-framing hair -->
-          <path d="M47 15 Q49 20 51 26 Q52 30 51 28 Q50 24 48 19 Q47 16 46 15Z" fill="#0a0a0a" />
-          <!-- Face-frame strands -->
-          <path d="M18 14 Q16 19 15 24" stroke="#0a0a0a" stroke-width="1.6" fill="none" />
-          <path d="M46 14 Q48 19 49 24" stroke="#0a0a0a" stroke-width="1.6" fill="none" />
-          <!-- Subtle hair sheen -->
-          <path d="M26 2 Q32 0 38 2" stroke="rgba(60,60,60,.15)" stroke-width=".6" fill="none" />
-
-          <!-- Bindi (red) -->
-          <circle cx="32" cy="8" r="1.5" fill="#cc2020" opacity=".8" />
-
-          <!-- Eyebrows (well-groomed, defined arch) -->
-          <path d="M23 12 Q25 9.5 28 11.5" stroke="#0a0a0a" stroke-width="1" fill="none" stroke-linecap="round" />
-          <path d="M36 11.5 Q39 9.5 41 12" stroke="#0a0a0a" stroke-width="1" fill="none" stroke-linecap="round" />
-          <!-- Eyes (beautiful, expressive with liner) -->
-          <path d="M24 16 Q26 13.5 28 16" stroke="#0a0a0a" stroke-width="1.5" fill="none" stroke-linecap="round" />
-          <path d="M36 16 Q38 13.5 40 16" stroke="#0a0a0a" stroke-width="1.5" fill="none" stroke-linecap="round" />
-          <!-- Eyeliner wing -->
-          <path d="M23 15.5 L22 14" stroke="#0a0a0a" stroke-width=".7" stroke-linecap="round" />
-          <path d="M41 15.5 L42 14" stroke="#0a0a0a" stroke-width=".7" stroke-linecap="round" />
-          <!-- Eyelashes -->
-          <line x1="24" y1="14.5" x2="23" y2="13" stroke="#0a0a0a" stroke-width=".5" />
-          <line x1="26" y1="14" x2="25.5" y2="12.5" stroke="#0a0a0a" stroke-width=".4" />
-          <line x1="29" y1="14.5" x2="30" y2="13" stroke="#0a0a0a" stroke-width=".5" />
-          <line x1="35" y1="14.5" x2="34" y2="13" stroke="#0a0a0a" stroke-width=".5" />
-          <line x1="38" y1="14" x2="38.5" y2="12.5" stroke="#0a0a0a" stroke-width=".4" />
-          <line x1="41" y1="14.5" x2="42" y2="13" stroke="#0a0a0a" stroke-width=".5" />
-          <!-- Nose -->
-          <path d="M30.5 19 Q32 21.5 33.5 19" stroke="var(--skin-sh)" stroke-width=".7" fill="none" />
-          <!-- Lips (subtle elegant smile, slightly fuller) -->
-          <path d="M27 24 Q32 28 37 24" stroke="#c04050" stroke-width="1.3" fill="none" stroke-linecap="round" />
-          <!-- Upper lip shape -->
-          <path d="M28 24.5 Q30 23.5 32 24.5 Q34 23.5 36 24.5" stroke="#c04050" stroke-width=".6" fill="none" />
-          <!-- Lip color fill -->
-          <path d="M28 24.5 Q32 27.5 36 24.5" fill="rgba(180,60,75,.3)" />
-          <!-- Blush -->
-          <circle cx="22" cy="21" r="3.2" fill="rgba(220,120,110,.1)" />
-          <circle cx="42" cy="21" r="3.2" fill="rgba(220,120,110,.1)" />
-
-          <!-- Earrings (dangling, elegant as in photo) -->
-          <circle cx="16" cy="22" r="1" fill="rgba(220,220,230,.7)" />
-          <path d="M16 23 L16 27" stroke="rgba(220,220,230,.6)" stroke-width=".5" />
-          <circle cx="16" cy="27.5" r="1.5" fill="rgba(220,220,230,.5)" />
-          <circle cx="16" cy="27.5" r=".8" fill="rgba(180,40,50,.4)" />
-          <circle cx="48" cy="22" r="1" fill="rgba(220,220,230,.7)" />
-          <path d="M48 23 L48 27" stroke="rgba(220,220,230,.6)" stroke-width=".5" />
-          <circle cx="48" cy="27.5" r="1.5" fill="rgba(220,220,230,.5)" />
-          <circle cx="48" cy="27.5" r=".8" fill="rgba(180,40,50,.4)" />
-
-          <!-- Necklace (diamond with red stones as in photo) -->
-          <path d="M24 39 Q28 42 32 43 Q36 42 40 39" stroke="rgba(220,220,230,.7)" stroke-width=".8" fill="none" />
-          <path d="M25 40 Q28 43 32 44 Q36 43 39 40" stroke="rgba(220,220,230,.5)" stroke-width=".5" fill="none" />
-          <!-- Necklace gems -->
-          <circle cx="28" cy="41.5" r=".8" fill="rgba(220,220,230,.6)" />
-          <circle cx="32" cy="43" r="1.2" fill="rgba(220,220,230,.7)" />
-          <circle cx="32" cy="43" r=".6" fill="rgba(160,30,40,.5)" />
-          <circle cx="36" cy="41.5" r=".8" fill="rgba(220,220,230,.6)" />
-          <!-- Pendant -->
-          <path d="M31 43.5 L32 46 L33 43.5" fill="rgba(160,30,40,.4)" stroke="rgba(220,220,230,.5)" stroke-width=".3" />
-
+          <!-- Head -->
+          <ellipse cx="31" cy="14" rx="13.5" ry="14.5" fill="var(--skin)" />
+          <!-- Hair crown (fuller, center-parted) -->
+          <path d="M16 12 Q15 -2 31 -4 Q47 -2 46 12 Q45 4 39 1 Q31 -2 23 1 Q17 4 16 12Z" fill="#2d1a0e" />
+          <path d="M18 3 Q24 -3 31 -3.5 Q38 -3 44 3 Q42 -1 37 -3 Q25 -3 20 -1 Q18 1 18 3Z" fill="#3a2214" />
+          <!-- Center part line -->
+          <path d="M31 -3.5 L31 4" stroke="rgba(60,35,15,.3)" stroke-width=".6" />
+          <!-- Fuller face-framing layers - left -->
+          <path d="M18 7 Q12 14 8 24 Q6 30 8 28 Q10 22 13 14 Q16 9 18 7Z" fill="#2d1a0e" />
+          <path d="M17 9 Q11 16 7 26 Q5 32 7 30 Q9 24 12 16 Q15 11 17 9Z" fill="#3a2214" />
+          <path d="M19 6 Q14 11 10 20 Q8 26 10 24 Q12 18 15 12 Q17 8 19 6Z" fill="#2d1a0e" />
+          <!-- Fuller face-framing layers - right -->
+          <path d="M44 7 Q50 14 54 24 Q56 30 54 28 Q52 22 49 14 Q46 9 44 7Z" fill="#2d1a0e" />
+          <path d="M45 9 Q51 16 55 26 Q57 32 55 30 Q53 24 50 16 Q47 11 45 9Z" fill="#3a2214" />
+          <path d="M43 6 Q48 11 52 20 Q54 26 52 24 Q50 18 47 12 Q45 8 43 6Z" fill="#2d1a0e" />
+          <!-- Subtle sheen highlights -->
+          <path d="M23 -2 Q31 -4 39 -2" stroke="rgba(100,65,30,.14)" stroke-width=".7" fill="none" />
+          <path d="M25 0 Q31 -2 37 0" stroke="rgba(100,65,30,.08)" stroke-width=".5" fill="none" />
           <!-- Ears -->
-          <ellipse cx="17" cy="19" rx="2" ry="3.5" fill="var(--skin)" />
-          <ellipse cx="47" cy="19" rx="2" ry="3.5" fill="var(--skin)" />
+          <ellipse cx="17.5" cy="14" rx="1.8" ry="3" fill="var(--skin)" />
+          <ellipse cx="44.5" cy="14" rx="1.8" ry="3" fill="var(--skin)" />
+          <!-- Eyebrows -->
+          <path d="M22 7 Q24 4.5 27 6.5" stroke="#2d1a0e" stroke-width="1" fill="none" stroke-linecap="round" />
+          <path d="M35 6.5 Q38 4.5 40 7" stroke="#2d1a0e" stroke-width="1" fill="none" stroke-linecap="round" />
+          <!-- Eyes -->
+          <path d="M23 11 Q25 8.5 27 11" stroke="#1a0a00" stroke-width="1.3" fill="none" stroke-linecap="round" />
+          <path d="M35 11 Q37 8.5 39 11" stroke="#1a0a00" stroke-width="1.3" fill="none" stroke-linecap="round" />
+          <!-- Eyeliner -->
+          <path d="M22 10.5 L21 9" stroke="#1a0a00" stroke-width=".5" stroke-linecap="round" />
+          <path d="M40 10.5 L41 9" stroke="#1a0a00" stroke-width=".5" stroke-linecap="round" />
+          <!-- Eyelashes -->
+          <line x1="23" y1="9.5" x2="22" y2="8" stroke="#1a0a00" stroke-width=".4" />
+          <line x1="25" y1="9" x2="24.5" y2="7.5" stroke="#1a0a00" stroke-width=".35" />
+          <line x1="35" y1="9.5" x2="34" y2="8" stroke="#1a0a00" stroke-width=".4" />
+          <line x1="39" y1="9.5" x2="40" y2="8" stroke="#1a0a00" stroke-width=".4" />
+          <!-- Nose -->
+          <path d="M29.5 14 Q31 16.5 32.5 14" stroke="var(--skin-sh)" stroke-width=".6" fill="none" />
+          <!-- Lips -->
+          <path d="M26 18.5 Q31 23 36 18.5" stroke="#b84555" stroke-width="1" fill="none" stroke-linecap="round" />
+          <path d="M27.5 19 Q29.5 18 31 19 Q32.5 18 34.5 19" stroke="#b84555" stroke-width=".5" fill="none" />
+          <path d="M27.5 19.5 Q31 22 34.5 19.5" fill="rgba(180,60,75,.2)" />
+          <!-- Blush -->
+          <circle cx="21" cy="16" r="3" fill="rgba(220,120,110,.08)" />
+          <circle cx="41" cy="16" r="3" fill="rgba(220,120,110,.08)" />
+          <!-- Drop earrings -->
+          <circle cx="17.5" cy="17" r=".8" fill="rgba(230,230,240,.6)" />
+          <path d="M17.5 18 L17.5 20.5" stroke="rgba(230,230,240,.5)" stroke-width=".4" />
+          <circle cx="17.5" cy="21" r="1" fill="rgba(230,230,240,.45)" />
+          <circle cx="44.5" cy="17" r=".8" fill="rgba(230,230,240,.6)" />
+          <path d="M44.5 18 L44.5 20.5" stroke="rgba(230,230,240,.5)" stroke-width=".4" />
+          <circle cx="44.5" cy="21" r="1" fill="rgba(230,230,240,.45)" />
         </svg>
       </div>
     </div>
@@ -1430,6 +1562,25 @@
     </div>
     <div id="petalsContainer"></div>
     <div class="heart-burst" id="heartBurst"></div>
+
+    <!-- Ambient bokeh lights -->
+    <div id="bokehContainer"></div>
+    <!-- Warm ambient glows (enhanced) -->
+    <div class="ambient-glow" style="width:200px;height:200px;left:10%;top:55%;background:radial-gradient(circle,rgba(212,168,67,.08),transparent 70%);--dur:6s"></div>
+    <div class="ambient-glow" style="width:250px;height:250px;right:5%;top:50%;background:radial-gradient(circle,rgba(183,110,121,.06),transparent 70%);--dur:7s"></div>
+    <div class="ambient-glow" style="width:180px;height:180px;left:40%;top:60%;background:radial-gradient(circle,rgba(240,214,138,.05),transparent 70%);--dur:5s"></div>
+    <div class="ambient-glow" style="width:150px;height:150px;left:60%;top:40%;background:radial-gradient(circle,rgba(242,194,198,.04),transparent 70%);--dur:8s"></div>
+    <!-- Extra warm ambient glows for richer feel -->
+    <div class="ambient-glow" style="width:300px;height:300px;left:25%;top:45%;background:radial-gradient(circle,rgba(212,168,67,.05),transparent 70%);--dur:9s"></div>
+    <div class="ambient-glow" style="width:220px;height:220px;right:15%;top:60%;background:radial-gradient(circle,rgba(183,110,121,.05),transparent 70%);--dur:6.5s"></div>
+    <div class="ambient-glow" style="width:160px;height:160px;left:5%;top:35%;background:radial-gradient(circle,rgba(255,200,150,.04),transparent 70%);--dur:7.5s"></div>
+    <!-- Central spotlight for meeting point -->
+    <div class="ambient-glow" style="width:280px;height:280px;left:35%;bottom:15%;background:radial-gradient(ellipse at center bottom,rgba(240,214,138,.08),transparent 60%);--dur:4s"></div>
+    <!-- Side lantern glows -->
+    <div class="ambient-glow" style="width:100px;height:100px;left:3%;top:65%;background:radial-gradient(circle,rgba(255,200,100,.07),transparent 70%);--dur:3s"></div>
+    <div class="ambient-glow" style="width:100px;height:100px;right:3%;top:65%;background:radial-gradient(circle,rgba(255,200,100,.07),transparent 70%);--dur:3.5s"></div>
+    <!-- Warm haze along the ground -->
+    <div class="ambient-glow" style="width:100%;height:80px;left:0;bottom:20%;background:linear-gradient(transparent,rgba(183,110,121,.03),transparent);--dur:10s"></div>
   </div>
 
   <!-- Date Reveal -->
@@ -1448,8 +1599,8 @@
   </div>
 
   <script>
-    // Stars
-    !function () { const l = document.getElementById('starsLayer'); for (let i = 0; i < 65; i++) { const s = document.createElement('div'); s.className = 'star'; const z = Math.random() * 2.5 + .5; s.style.cssText = `width:${z}px;height:${z}px;top:${Math.random() * 100}%;left:${Math.random() * 100}%;--dur:${Math.random() * 3 + 2}s;--delay:${Math.random() * 4}s`; l.appendChild(s) } }();
+    // Stars (more for richer sky)
+    !function () { const l = document.getElementById('starsLayer'); for (let i = 0; i < 100; i++) { const s = document.createElement('div'); s.className = 'star'; const z = Math.random() * 2.5 + .5; s.style.cssText = `width:${z}px;height:${z}px;top:${Math.random() * 100}%;left:${Math.random() * 100}%;--dur:${Math.random() * 3 + 2}s;--delay:${Math.random() * 4}s`; l.appendChild(s) } }();
 
     // Watermarks in sky
     !function () {
@@ -1465,8 +1616,8 @@
     // Terminal windows
     !function () { const t = document.querySelector('.terminal-main'); for (let i = 0; i < 20; i++) { const w = document.createElement('div'); w.className = 'terminal-window'; w.style.cssText = `width:${Math.random() * 7 + 3}px;height:${Math.random() * 4 + 3}px;left:${2 + i * 4.8}%;top:${6 + Math.random() * 16}px;opacity:${Math.random() * .35 + .1}`; t.appendChild(w) } }();
 
-    // Light streaks
-    !function () { const s = document.getElementById('scene'); for (let i = 0; i < 4; i++) { const st = document.createElement('div'); st.className = 'light-streak'; st.style.cssText = `left:${Math.random() * 100}%;--dur:${Math.random() * 4 + 4}s;--delay:${Math.random() * 6}s`; s.appendChild(st) } }();
+    // Light streaks (more for atmosphere)
+    !function () { const s = document.getElementById('scene'); for (let i = 0; i < 8; i++) { const st = document.createElement('div'); st.className = 'light-streak'; st.style.cssText = `left:${Math.random() * 100}%;--dur:${Math.random() * 4 + 4}s;--delay:${Math.random() * 6}s`; s.appendChild(st) } }();
 
     // Petals
     function createPetal(c, o = {}) { const p = document.createElement('div'); p.className = 'petal'; const cl = ['var(--petal-pink)', 'var(--petal-deep)', 'var(--rose-gold-light)', 'rgba(255,220,220,0.5)']; p.style.cssText = `--size:${o.size || (Math.random() * 10 + 6)}px;--color:${cl[Math.floor(Math.random() * cl.length)]};--fall-dur:${o.dur || (Math.random() * 5 + 5)}s;--delay:${o.delay || (Math.random() * 8)}s;--drift:${(Math.random() - .5) * 80}px;--spin:${Math.random() * 720 - 360}deg;top:${o.top || -20}px;left:${o.left || (Math.random() * 100)}%`; c.appendChild(p) }
@@ -1487,33 +1638,41 @@
       if (hasInteracted) return;
       hasInteracted = true;
       tapPrompt.classList.add('hidden');
-      // Snap to current positions first
-      him.style.left = '10%'; him.style.opacity = '1';
-      her.style.right = '10%'; her.style.opacity = '1';
-      // Small delay before adding transition class for natural feel
+
+      // Start leg/arm swing animations
+      him.classList.add('walking');
+      her.classList.add('running');
+
+      // Use rAF to ensure browser has painted the gate positions before transitioning
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          // Now trigger the smooth slide to center
+          him.classList.add('walk-to-center');
+          her.classList.add('walk-to-center');
+        });
+      });
+
+      // After 0.5s walk completes: stop walking anim, trigger effects, show dialog
       setTimeout(() => {
-        him.classList.add('walking');
-        her.classList.add('running');
-        void him.offsetWidth; void her.offsetWidth;
-        // Meet at center: him goes to ~38%, her goes to ~37% (they stand side by side)
-        requestAnimationFrame(() => { him.style.left = '37%'; her.style.right = '36%' });
-      }, 100);
-      setTimeout(() => {
-        him.classList.remove('walking'); her.classList.remove('running');
-        // Bouquet exchange
-        if (bouquetGroup) bouquetGroup.style.opacity = '0';
-        bouquetTransfer.classList.add('show');
-        triggerHeartBurst(); triggerPetalShower(); triggerGlowLights();
-        setTimeout(() => { dateReveal.classList.add('active'); triggerSparkles() }, 1200);
-      }, 3400);
+        him.classList.remove('walking');
+        her.classList.remove('running');
+        triggerHeartBurst(); triggerPetalShower(); triggerGlowLights(); triggerFireworks();
+        setTimeout(() => { dateReveal.classList.add('active'); triggerSparkles() }, 100);
+      }, 550);
     }
 
-    // Dismiss
+    // Dismiss - characters remain in position
     dateReveal.addEventListener('click', function (e) { if (e.target === dateReveal) dismissDate() });
     dateReveal.addEventListener('touchstart', function (e) { if (e.target === dateReveal) { e.preventDefault(); dismissDate() } }, { passive: false });
     function dismissDate() {
       dateReveal.classList.add('dismissing');
-      setTimeout(() => { dateReveal.classList.remove('active', 'dismissing'); hasInteracted = false; tapPrompt.classList.remove('hidden'); tapPrompt.style.animation = 'fadeInUp 1s ease-out both'; if (bouquetGroup) bouquetGroup.style.opacity = '1'; bouquetTransfer.classList.remove('show') }, 600);
+      setTimeout(() => {
+        dateReveal.classList.remove('active', 'dismissing');
+        // Allow re-tapping to show dialog again, characters stay at center
+        hasInteracted = false;
+        tapPrompt.classList.remove('hidden');
+        tapPrompt.style.animation = 'fadeInUp 1s ease-out both';
+      }, 600);
     }
 
     function triggerHeartBurst() {
@@ -1529,6 +1688,83 @@
       const c = ['#f0d68a', '#d4a0a7', '#fff', '#f2c2c6'];
       for (let i = 0; i < 25; i++) { const s = document.createElement('div'); s.className = 'sparkle'; s.style.cssText = `--c:${c[Math.floor(Math.random() * c.length)]};width:${Math.random() * 6 + 2}px;height:${Math.random() * 6 + 2}px;left:${Math.random() * 100}%;top:${Math.random() * 100}%;animation:sparkleAnim ${1 + Math.random() * 2}s ease-out ${Math.random() * 2}s forwards`; document.body.appendChild(s); setTimeout(() => s.remove(), 5000) }
       let n = 0; const iv = setInterval(() => { if (n++ > 6) { clearInterval(iv); return } for (let i = 0; i < 4; i++) { const s = document.createElement('div'); s.className = 'sparkle'; s.style.cssText = `--c:${c[Math.floor(Math.random() * c.length)]};width:${Math.random() * 5 + 2}px;height:${Math.random() * 5 + 2}px;left:${Math.random() * 100}%;top:${Math.random() * 100}%;animation:sparkleAnim ${1 + Math.random()}s ease-out forwards`; document.body.appendChild(s); setTimeout(() => s.remove(), 3000) } }, 1500);
+    }
+
+    // MINIMALIST FIREWORKS (sky only, delicate)
+    function triggerFireworks() {
+      const canvas = document.createElement('canvas');
+      canvas.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:98';
+      canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+      document.body.appendChild(canvas);
+      const ctx = canvas.getContext('2d');
+      const particles = [];
+      const colors = ['rgba(240,214,138,.8)','rgba(212,160,167,.7)','rgba(255,255,255,.6)','rgba(242,194,198,.7)','rgba(200,180,230,.5)'];
+      const skyMax = canvas.height * 0.45; // only upper sky
+
+      function Particle(x, y, color, vel, life, isRocket) {
+        this.x = x; this.y = y; this.color = color;
+        this.vx = vel.x; this.vy = vel.y;
+        this.life = life; this.maxLife = life;
+        this.isRocket = isRocket || false;
+        this.size = Math.random() * 1.5 + 0.5;
+        this.gravity = 0.02;
+        this.friction = 0.99;
+      }
+
+      function launchFirework() {
+        const x = Math.random() * canvas.width * 0.7 + canvas.width * 0.15;
+        const targetY = Math.random() * skyMax * 0.6 + skyMax * 0.1;
+        const vy = -(Math.sqrt(2 * 0.02 * (canvas.height - targetY)) + Math.random());
+        particles.push(new Particle(x, canvas.height, 'rgba(255,255,255,.5)', {x: 0, y: vy}, 90, true));
+      }
+
+      function explode(x, y) {
+        const count = 20 + Math.floor(Math.random() * 15);
+        const baseColor = colors[Math.floor(Math.random() * colors.length)];
+        for (let i = 0; i < count; i++) {
+          const angle = (i / count) * Math.PI * 2;
+          const speed = Math.random() * 2 + 0.8;
+          particles.push(new Particle(x, y, baseColor, {
+            x: Math.cos(angle) * speed, y: Math.sin(angle) * speed
+          }, 50 + Math.random() * 30));
+        }
+      }
+
+      let frame = 0;
+      const totalFrames = 180; // ~3 seconds
+      let launches = [5, 25, 50, 80, 120]; // specific frames to launch
+
+      function animate() {
+        frame++;
+        if (frame > totalFrames && particles.length === 0) { canvas.remove(); return; }
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.fillStyle = 'rgba(0,0,0,0.12)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.globalCompositeOperation = 'lighter';
+
+        if (launches.includes(frame)) launchFirework();
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx; p.y += p.vy;
+          p.vy += p.gravity;
+          p.vx *= p.friction; p.vy *= p.friction;
+          p.life--;
+
+          if (p.isRocket && p.vy >= -0.5) { explode(p.x, p.y); particles.splice(i, 1); continue; }
+          if (p.life <= 0) { particles.splice(i, 1); continue; }
+
+          const alpha = (p.life / p.maxLife) * 0.7;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size * (p.life / p.maxLife), 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = alpha;
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(animate);
+      }
+      requestAnimationFrame(animate);
     }
   </script>
 </body>
